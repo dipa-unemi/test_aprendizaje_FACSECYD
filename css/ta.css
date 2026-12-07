@@ -67,3 +67,46 @@ svg.chart circle.pt:hover { stroke:var(--ink); }
 .escala .e-ed { color:var(--ink); }
 
 table.res td.n { white-space:nowrap; }
+
+/* fichas de competencia (vista por carrera) */
+.fichas { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; }
+.ficha { border:1px solid var(--edge); border-top:4px solid var(--az-3); border-radius:var(--r-lg); padding:14px 16px;
+  background:var(--paper); display:flex; flex-direction:column; gap:10px; }
+.ficha.mal { border-top-color:var(--mal); }
+.ficha header { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ficha header .estado { margin-left:auto; }
+.ficha .cod { font-size:16px; font-weight:700; color:var(--ink); }
+.ficha .plan { font-size:11.5px; color:var(--ink3); }
+.tipo-chip { font-size:10.5px; font-weight:700; border-radius:10px; padding:1px 8px; }
+.tipo-chip.ce { background:var(--ok-lt); color:var(--az-1); }
+.tipo-chip.cg { background:var(--paper3); color:var(--ink2); }
+.ficha .enun { font-size:12.5px; line-height:1.45; color:var(--ink2); margin:0; }
+.fnums { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.fnums div { display:flex; flex-direction:column; }
+.fnums .lbl, .fitems .lbl { font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink3); }
+.fnums .v { font-size:22px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+.fnums .s { font-size:11.5px; color:var(--ink3); }
+.metabar { position:relative; height:8px; background:var(--paper3); border-radius:4px; }
+.metabar .f { position:absolute; left:0; top:0; bottom:0; background:var(--az-3); border-radius:4px; }
+.ficha.mal .metabar .f { background:var(--mal); }
+.metabar .m { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--acento); }
+.fitems { display:flex; flex-direction:column; gap:6px; }
+.chips { display:flex; flex-wrap:wrap; gap:5px; }
+.ichip { display:inline-flex; align-items:center; gap:5px; font-size:11px; color:var(--ink2); background:var(--paper2);
+  border:1px solid var(--edge); border-radius:12px; padding:2px 8px 2px 6px; font-variant-numeric:tabular-nums; cursor:default; }
+.ichip i { width:9px; height:9px; border-radius:50%; flex:0 0 auto; }
+.ichip b { color:var(--ink); font-weight:700; }
+.ichip.neg { border-color:var(--mal); background:var(--mal-lt); }
+
+/* mapa ítem-competencia */
+table.mapa { border-collapse:separate; border-spacing:2px; font-size:11.5px; }
+table.mapa th.rc { text-align:left; white-space:nowrap; padding:0 10px 0 0; color:var(--ink); font-weight:700; }
+table.mapa th.rc .per { font-weight:400; color:var(--ink3); font-size:10.5px; }
+table.mapa th.ic { font-size:10.5px; color:var(--ink3); font-weight:400; min-width:20px; text-align:center; cursor:default; }
+table.mapa td { width:20px; height:20px; background:var(--paper2); border-radius:3px; padding:0; text-align:center; }
+table.mapa td i { display:block; width:100%; height:20px; border-radius:3px; cursor:default; }
+table.mapa td.tot, table.mapa th.tot { background:none; padding-left:8px; color:var(--ink2); font-weight:700; width:auto; }
+table.mapa tr.prow td { background:none; font-size:10px; color:var(--ink3); font-variant-numeric:tabular-nums; }
+table.mapa tr.prow th { font-weight:400; color:var(--ink3); }
+.ficha .chips { justify-content:flex-start; margin:0; }
+

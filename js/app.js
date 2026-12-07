@@ -219,8 +219,55 @@
       ${panel("Distribución por nivel de desempeño", leyendaNiveles() + stack(p, "lg", nomCar(c)) + '<div style="height:12px"></div>' + tablaNiv, "Nivel de cada estudiante según su % global.", t)}
       ${panel("Estadísticos del resultado global", desc, "pp = puntos porcentuales.", t)}
     </div>`;
-    h += panel("Competencias: logro y cumplimiento de la meta", tablaComp(x), "Promedio de logro de la cohorte, distribución por nivel y % de estudiantes en Satisfactorio o Sobresaliente (meta: 70 %).", t);
+    h += panel("Competencias evaluadas: logro y cumplimiento de la meta", fichasComp(x),
+      "Una ficha por competencia: su enunciado, el promedio de logro de la cohorte, el % de estudiantes en Satisfactorio o Sobresaliente frente a la meta del 70 % y los ítems que la evalúan con su % de aciertos.", t);
+    h += panel("Mapa ítem–competencia", mapaItems(x),
+      "Mapeo del test: cada columna es un ítem (por su código) y cada fila una competencia. La celda marcada indica que el ítem evalúa esa competencia; su color, el % de aciertos del ítem en la misma escala de niveles.", t);
     return h;
+  }
+
+  const nivelDe = v => v >= 90 ? "Sobresaliente" : v >= 70 ? "Satisfactorio" : v >= 50 ? "En desarrollo" : "Insuficiente";
+  const itemTip = i => `<div class="tt">${esc(i.c)}</div><div class="r"><span>Aciertos</span>&nbsp;<b>${pct(i.p * 100)}</b></div><div class="r"><span>Discriminación</span>&nbsp;<b>${i.r == null ? "no calculable" : f2(i.r)}</b></div><div class="nota">${esc([...i.ce, ...i.cg].join(" / "))}</div>`;
+
+  function fichasComp(x) {
+    return '<div class="fichas">' + x.competencias.map(k => {
+      const its = x.items.filter(i => i.ce.includes(k.cra) || i.cg.includes(k.cra)).sort((a, b) => a.c.localeCompare(b.c));
+      const chips = its.map(i => {
+        const nv = nivelDe(i.p * 100), alerta = (i.r != null && i.r < 0) ? " neg" : "";
+        return `<span class="ichip${alerta}" data-tip="${esc(itemTip(i))}"><i style="background:${NIV_C[nv]}"></i>${esc(i.c)}<b>${f1(i.p * 100).replace(",0", "")}%</b></span>`;
+      }).join("");
+      return `<article class="ficha ${k.cumple ? "ok" : "mal"}">
+        <header><span class="cod">${k.cra}</span><span class="plan">${esc(k.plan)}</span><span class="tipo-chip ${k.tipo === "CE" ? "ce" : "cg"}">${k.tipo === "CE" ? "Específica" : "Genérica"}</span>${estadoMeta(k.cumple)}</header>
+        <p class="enun">${esc(k.texto || "Sin enunciado registrado")}</p>
+        <div class="fnums">
+          <div><span class="lbl">Promedio de logro</span><span class="v">${pct(k.promedio)}</span><span class="s">${k.nivel}</span></div>
+          <div><span class="lbl">En Satisfactorio o Sobresaliente</span><span class="v">${pct(k.indicador)}</span><span class="s">meta 70 %</span></div>
+        </div>
+        <div class="metabar" data-tip="${esc(`<div class="tt">${k.cra}</div><div class="r"><b>${pct(k.indicador)}</b>&nbsp;<span>en S o SO (meta 70 %)</span></div>`)}"><span class="f" style="width:${k.indicador}%"></span><span class="m" style="left:70%"></span></div>
+        ${stack(k.pct, "sm", k.cra)}
+        <div class="fitems"><span class="lbl">${its.length} ${its.length === 1 ? "ítem" : "ítems"}${k.items < 6 ? ' <span class="ref" data-tip="Evaluada con menos de seis ítems: un acierto o un error cambia mucho el logro; el resultado es referencial.">referencial</span>' : ""}</span><div class="chips">${chips}</div></div>
+      </article>`;
+    }).join("") + "</div>" + '<p class="nota-pie">El color del punto de cada ítem indica su % de aciertos con la escala de niveles (I menos de 50 %, ED 50 a 69 %, S 70 a 89 %, SO 90 % o más). Borde rojo: discriminación negativa (revisar la clave).</p>';
+  }
+
+  function mapaItems(x) {
+    const its = [...x.items].sort((a, b) => a.c.localeCompare(b.c));
+    const pref = its.length ? its[0].c.replace(/\d+$/, "").replace(/\d{2}$/, "") : "";
+    const head = its.map(i => `<th class="ic" data-tip="${esc(itemTip(i))}"><span>${esc(i.c.slice(-2))}</span></th>`).join("");
+    const filas = x.competencias.map(k => {
+      let n = 0;
+      const cells = its.map(i => {
+        if (!(i.ce.includes(k.cra) || i.cg.includes(k.cra))) return "<td></td>";
+        n++;
+        return `<td><i style="background:${NIV_C[nivelDe(i.p * 100)]}" data-tip="${esc(itemTip(i))}"></i></td>`;
+      }).join("");
+      return `<tr><th class="rc" data-tip="${esc(k.texto || "")}">${k.cra} <span class="per">${k.tipo}</span></th>${cells}<td class="tot">${n}</td></tr>`;
+    }).join("");
+    const pRow = its.map(i => `<td class="pv">${Math.round(i.p * 100)}</td>`).join("");
+    return leyendaNiveles().replace("</div>", "") + '<span style="color:var(--ink3)">(color = % de aciertos del ítem)</span></div>' +
+      `<div class="tbl-wrap"><table class="mapa"><thead><tr><th class="rc">Competencia \\ ítem</th>${head}<th class="tot">Ítems</th></tr></thead><tbody>${filas}
+      <tr class="prow"><th class="rc">% aciertos</th>${pRow}<td></td></tr></tbody></table></div>
+      <p class="nota-pie">Columnas: los dos últimos dígitos del código del ítem (${esc(its[0] ? its[0].c.slice(0, -2) : "")}01, ${esc(its[0] ? its[0].c.slice(0, -2) : "")}02...). Pase el cursor sobre una celda para ver el código completo, sus aciertos y su discriminación.</p>`;
   }
 
   function tablaComp(x) {
