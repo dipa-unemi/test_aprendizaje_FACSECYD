@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard del Test de Aprendizaje - FACSECYD - UNEMI</title>
+<!-- Diseño: el mismo de los dashboards académicos de la DIPA (css/tablero.css, copiado sin cambios de
+     Dashboard_Academico_Perfil). Lo propio del Test de Aprendizaje está en css/ta.css. -->
+<!-- ?v=: cambiarlo al publicar cambios, para que el navegador no use la copia en caché -->
+<link rel="stylesheet" href="css/tablero.css?v=20261207">
+<link rel="stylesheet" href="css/ta.css?v=20261207">
+</head>
+<body>
+
+<header class="appbar">
+  <img class="appbar-logo" src="img/logo-vicerrectorado.png"
+       alt="UNEMI - Vicerrectorado Académico de Formación de Grado">
+  <div class="appbar-titulo">
+    <h1>Resultados del Test de Aprendizaje</h1>
+    <p>Facultad de Ciencias Sociales, Educación Comercial y Derecho</p>
+  </div>
+  <div class="filters">
+    <div class="fld"><label for="fCarrera">Carrera</label><select id="fCarrera"></select></div>
+    <div class="fld"><label for="fTest">Test</label><select id="fTest"></select></div>
+    <div class="fld"><label for="fPeriodo">Periodo</label><select id="fPeriodo" disabled></select></div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <nav aria-label="Vistas del dashboard"><ul class="nav" id="nav"></ul></nav>
+  </aside>
+  <main class="main">
+    <div class="body" id="vista"></div>
+  </main>
+</div>
+
+<footer class="sitefooter">
+  <p class="fuente">Fuente: plataforma Moodle institucional (primer intento de cada estudiante) y Sistema de Gestión Académica (estudiantes habilitados), periodo académico 2S 2026.</p>
+  <img src="img/logo-dipa-blanco.png" alt="DIPA - Dirección de Innovación de Procesos Académicos">
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="data/ta-data.js?v=20261207"></script>
+<script src="js/app.js?v=20261207"></script>
+</body>
+</html>

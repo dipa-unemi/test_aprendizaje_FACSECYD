@@ -1,0 +1,69 @@
+/* Test de Aprendizaje: piezas propias sobre tablero.css (misma paleta UNEMI).
+   Niveles de desempeño: escala de dos polos alrededor de la meta (70 %): naranjas por debajo, azules por encima.
+   Validado (OKLab, simulación protan/deutan/tritan): pares vecinos ΔE ≥ 18. */
+:root {
+  --lv-i:#a3410c; --lv-ed:#f7964d; --lv-s:#4597bf; --lv-so:#1c3247;
+  --ta1:#f48521; --ta2:#264763;
+}
+
+/* barra apilada 100 % por niveles (2px de separación entre segmentos) */
+.stack { display:flex; gap:2px; height:16px; border-radius:4px; overflow:hidden; background:var(--paper); }
+.stack i { display:block; height:100%; min-width:0; }
+.stack.lg { height:26px; }
+.stack.sm { height:10px; }
+.srow { display:grid; grid-template-columns:minmax(150px,230px) 1fr 64px; gap:10px; align-items:center; padding:4px 6px;
+  margin:0 -6px; border-radius:6px; }
+.srow .sl { font-size:12.5px; color:var(--ink2); line-height:1.25; }
+.srow .sv { font-size:12px; color:var(--ink3); text-align:right; font-variant-numeric:tabular-nums; }
+.srow[data-car] { cursor:pointer; }
+.srow[data-car]:hover { background:var(--paper2); }
+.srow.sel { background:var(--acento-lt); }
+.stack-ejes { display:grid; grid-template-columns:minmax(150px,230px) 1fr 64px; gap:10px; font-size:10.5px; color:var(--ink3); }
+.stack-ejes span:nth-child(2) { display:flex; justify-content:space-between; }
+
+/* barras horizontales con meta */
+.hrow[data-car] { cursor:pointer; border-radius:5px; padding:3px 5px; margin:-3px -5px; }
+.hrow[data-car]:hover { background:var(--paper2); }
+.hrow .hg.meta { background:var(--acento); opacity:.9; width:2px; }
+.hrow .hl small { color:var(--ink3); font-size:11px; }
+
+/* tabla de competencias */
+table.res td .stack { min-width:140px; }
+table.res td.txt { white-space:normal; min-width:260px; color:var(--ink2); font-size:12px; line-height:1.35; }
+table.res tr[data-car] { cursor:pointer; }
+table.res tr[data-car]:hover td { background:var(--paper2); }
+.ref { font-size:10px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--seg);
+  background:var(--seg-lt); border-radius:10px; padding:1px 7px; white-space:nowrap; }
+.flag { display:inline-block; font-size:10.5px; font-weight:700; border-radius:10px; padding:1px 7px; margin:1px 2px 1px 0; white-space:nowrap; }
+.flag.f-facil { background:var(--paper3); color:var(--ink2); }
+.flag.f-disc { background:var(--seg-lt); color:var(--seg); }
+.flag.f-neg { background:var(--mal-lt); color:var(--mal); }
+.flag.f-bajo { background:var(--mal-lt); color:var(--mal); }
+
+/* dispersión p-r */
+svg.chart .grid line { stroke:var(--edge); }
+svg.chart .zona { fill:var(--ok-lt); opacity:.55; }
+svg.chart .ref-l { stroke:var(--ink3); stroke-dasharray:3 3; }
+svg.chart .ax text { fill:var(--ink3); font-size:11px; }
+svg.chart .ax-t { fill:var(--ink2); font-size:11.5px; font-weight:700; }
+svg.chart circle.pt { stroke:#fff; stroke-width:2; cursor:pointer; }
+svg.chart circle.pt:hover { stroke:var(--ink); }
+
+/* tarjetas de carrera (vista por carrera sin carrera elegida) */
+.cards-car { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+.card-car { text-align:left; background:var(--paper); border:1px solid var(--edge); border-radius:var(--r-lg); padding:13px 15px;
+  box-shadow:var(--shadow-sm); cursor:pointer; font-family:var(--font); color:var(--ink); display:flex; flex-direction:column; gap:8px; }
+.card-car:hover { box-shadow:var(--shadow); border-color:var(--edge2); }
+.card-car h4 { font-size:14px; }
+.card-car .mm { font-size:12px; color:var(--ink3); }
+.card-car .big { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+
+.nota-pie { font-size:11.5px; color:var(--ink3); margin-top:8px; line-height:1.45; }
+.escala { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+@media (max-width:900px){ .escala { grid-template-columns:1fr 1fr; } }
+.escala div { border-radius:var(--r); padding:10px 12px; color:#fff; }
+.escala div b { display:block; font-size:14px; }
+.escala div span { font-size:12px; opacity:.95; }
+.escala .e-ed { color:var(--ink); }
+
+table.res td.n { white-space:nowrap; }
