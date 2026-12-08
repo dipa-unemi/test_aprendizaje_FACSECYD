@@ -190,14 +190,14 @@
         const x = T(c);
         return `<button type="button" class="card-car" data-car="${c.clave}"><h4>${esc(nomCar(c))}</h4>
           <span class="big">${pct(x.promedio)}</span><span>${estadoNivel(x.nivel)}</span>
-          <span class="mm">${x.evaluados} evaluados · meta en ${x.meta.total_cumple} de ${x.meta.total_eval} competencias</span></button>`;
+          <span class="mm">${x.evaluados} evaluados | meta en ${x.meta.total_cumple} de ${x.meta.total_eval} competencias</span></button>`;
       }).join("") + "</div>";
   }
 
   function vCarrera() {
     if (!st.car) return elegirCarrera(`Resultados por carrera - ${st.test}`);
     const c = carrera(st.car), x = T(c), t = st.test;
-    let h = vhead("carrera", `${esc(nomCar(c))} - ${t}`, `${x.k} ítems · ${x.competencias.filter(k => k.tipo === "CE").length} competencias específicas y ${x.competencias.filter(k => k.tipo === "CG").length} genéricas · periodo ${D.periodo}`);
+    let h = vhead("carrera", `${esc(nomCar(c))} - ${t}`, `${x.k} ítems | ${x.competencias.filter(k => k.tipo === "CE").length} competencias específicas y ${x.competencias.filter(k => k.tipo === "CG").length} genéricas | periodo ${D.periodo}`);
     if (x.evaluados < 30) h += `<div class="aviso-prov"><b>Cohorte pequeña</b><span>Con ${x.evaluados} evaluados, un solo estudiante cambia de forma apreciable los porcentajes: interprete los resultados con cautela.</span></div>`;
     h += `<div class="kpis k5">
       ${kpi("Evaluados", x.evaluados, `de <b>${x.habilitados}</b> habilitados`, "users")}
@@ -247,7 +247,7 @@
         ${stack(k.pct, "sm", k.cra)}
         <div class="fitems"><span class="lbl">${its.length} ${its.length === 1 ? "ítem" : "ítems"}${k.items < 6 ? ' <span class="ref" data-tip="Evaluada con menos de seis ítems: un acierto o un error cambia mucho el logro; el resultado es referencial.">referencial</span>' : ""}</span><div class="chips">${chips}</div></div>
       </article>`;
-    }).join("") + "</div>" + '<p class="nota-pie">El color del punto de cada ítem indica su % de aciertos con la escala de niveles (I menos de 50 %, ED 50 a 69 %, S 70 a 89 %, SO 90 % o más). Borde rojo: discriminación negativa (revisar la clave).</p>';
+    }).join("") + "</div>" + '<p class="nota-pie">El color del punto de cada ítem indica su % de aciertos con la escala de niveles (I menos de 50 %, ED 50 a 69 %, S 70 a 89 %, SO 90 % o más). Borde naranja: discriminación negativa (revisar la clave).</p>';
   }
 
   function mapaItems(x) {
@@ -284,11 +284,11 @@
     if (st.car) {
       const c = carrera(st.car), x = T(c);
       const barras = x.competencias.map(k => `<div class="hrow" data-tip="${esc(`<div class="tt">${k.cra} (${k.tipo})</div><div class="r"><b>${pct(k.indicador)}</b>&nbsp;<span>en Satisfactorio o Sobresaliente</span></div><div class="nota">${esc(k.texto || "")}</div>`)}">
-        <span class="hl">${k.cra} <small>${k.tipo} · ${k.items} ítems</small></span><span class="hv">${pct(k.indicador)} ${estadoMeta(k.cumple)}</span>
+        <span class="hl">${k.cra} <small>${k.tipo} | ${k.items} ítems</small></span><span class="hv">${pct(k.indicador)} ${estadoMeta(k.cumple)}</span>
         <span class="ht"><span class="hf" style="width:${k.indicador}%;background:${k.cumple ? "var(--az-3)" : "var(--mal)"}"></span><span class="hg meta" style="left:${META}%"></span></span></div>`).join("");
-      const sol = x.competencias.filter(k => k.tipo === "CG").map(k => `${k.cra}: ítems de ${k.vinculo.length ? k.vinculo.join(", ") : "ninguna CE (ítems propios)"}`).join(" · ");
+      const sol = x.competencias.filter(k => k.tipo === "CG").map(k => `${k.cra}: ítems de ${k.vinculo.length ? k.vinculo.join(", ") : "ninguna CE (ítems propios)"}`).join(" | ");
       return vhead("comp", `Competencias y metas - ${esc(nomCar(c))} - ${t}`, "Indicador de la meta por competencia: % de estudiantes en Satisfactorio o Sobresaliente.") +
-        panel("Indicador de la meta por competencia", `<div class="hb">${barras}</div>`, "La línea naranja marca la meta del 70 %. En rojo, competencias con alerta académica.", t) +
+        panel("Indicador de la meta por competencia", `<div class="hb">${barras}</div>`, "La línea vertical marca la meta del 70 %. En naranja, competencias con alerta académica.", t) +
         panel("Relación entre competencias genéricas y específicas", `<p style="font-size:12.5px;color:var(--ink2)">${esc(sol)}</p>`, "Cuando una CG comparte todos sus ítems con una sola CE, su resultado repite el de esa CE y no es evidencia independiente.") +
         panel("Detalle por competencia", tablaComp(x), "", t);
     }
@@ -314,7 +314,7 @@
           "p: proporción de aciertos (referencia 0,20 a 0,90). r: discriminación punto-biserial corregida (referencia ≥ 0,20; negativa = posible clave errónea). KR-20: consistencia interna (referencia ≥ 0,70). NC: no calculable (todos acertaron).", t);
     }
     const c = carrera(st.car), x = T(c);
-    return vhead("items", `Calidad del instrumento - ${esc(nomCar(c))} - ${t}`, `${x.k} ítems · KR-20 = ${f2(x.kr20)}`) +
+    return vhead("items", `Calidad del instrumento - ${esc(nomCar(c))} - ${t}`, `${x.k} ítems | KR-20 = ${f2(x.kr20)}`) +
       panel("Dificultad y discriminación de cada ítem", dispersion(x), "Cada punto es un ítem. La zona sombreada cumple los dos criterios (p entre 0,20 y 0,90 y r ≥ 0,20). Los ítems que acertaron todos (r no calculable) se dibujan sobre el eje.", t) +
       panel("Detalle de ítems", tablaItems(x), "Ordenados por porcentaje de aciertos, de menor a mayor.", t);
   }
@@ -338,12 +338,12 @@
     s += `<text class="ax-t" transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">Discriminación (r)</text>`;
     x.items.forEach(i => {
       const r = i.r == null ? 0 : i.r;
-      const col = i.r == null ? "var(--ink4)" : i.r < 0 ? "var(--mal)" : (i.r < .2 || i.p > .9 || i.p < .2) ? "var(--na-2)" : "var(--az-3)";
+      const col = i.r == null ? "var(--ink4)" : i.r < 0 ? "var(--mal)" : (i.r < .2 || i.p > .9 || i.p < .2) ? "var(--na-5)" : "var(--az-3)";
       const tip = `<div class="tt">${esc(i.c)}</div><div class="r"><span>Aciertos</span> <b>${pct(i.p * 100)}</b></div><div class="r"><span>Discriminación</span> <b>${i.r == null ? "no calculable" : f2(i.r)}</b></div><div class="nota">${esc([...i.ce, ...i.cg].join(" / "))}</div>`;
       s += `<circle class="pt" cx="${X(i.p)}" cy="${Y(r)}" r="6" fill="${col}" data-tip="${esc(tip)}"/>`;
     });
     s += "</svg>";
-    return `<div class="legend"><span><i class="box" style="background:var(--az-3)"></i>Cumple los criterios</span><span><i class="box" style="background:var(--na-2)"></i>Muy fácil o difícil, o r &lt; 0,20</span><span><i class="box" style="background:var(--mal)"></i>Discriminación negativa</span><span><i class="box" style="background:var(--ink4)"></i>No calculable</span></div>` + s;
+    return `<div class="legend"><span><i class="box" style="background:var(--az-3)"></i>Cumple los criterios</span><span><i class="box" style="background:var(--na-5)"></i>Muy fácil o difícil, o r &lt; 0,20</span><span><i class="box" style="background:var(--mal)"></i>Discriminación negativa</span><span><i class="box" style="background:var(--ink4)"></i>No calculable</span></div>` + s;
   }
 
   function tablaItems(x) {

@@ -1,9 +1,11 @@
 /* Test de Aprendizaje: piezas propias sobre tablero.css (misma paleta UNEMI).
    Niveles de desempeño: escala de dos polos alrededor de la meta (70 %): naranjas por debajo, azules por encima.
-   Validado (OKLab, simulación protan/deutan/tritan): pares vecinos ΔE ≥ 18. */
+   Paleta solo con naranja y azul institucionales (sin café): naranja oscuro I, naranja claro ED, azul claro S, azul oscuro SO. */
 :root {
-  --lv-i:#a3410c; --lv-ed:#f7964d; --lv-s:#4597bf; --lv-so:#1c3247;
+  --lv-i:#ea7d06; --lv-ed:#fbc690; --lv-s:#4597bf; --lv-so:#1c3247;
   --ta1:#f48521; --ta2:#264763;
+  /* solo colores institucionales (naranja y azul UNEMI): sin café ni rojizo */
+  --mal:#ea7d06; --mal-lt:#fde7cc; --seg:#335f7f; --seg-lt:#e9eef2;
 }
 
 /* barra apilada 100 % por niveles (2px de separación entre segmentos) */
@@ -24,7 +26,7 @@
 /* barras horizontales con meta */
 .hrow[data-car] { cursor:pointer; border-radius:5px; padding:3px 5px; margin:-3px -5px; }
 .hrow[data-car]:hover { background:var(--paper2); }
-.hrow .hg.meta { background:var(--acento); opacity:.9; width:2px; }
+.hrow .hg.meta { background:var(--ink); opacity:.9; width:2px; }
 .hrow .hl small { color:var(--ink3); font-size:11px; }
 
 /* tabla de competencias */
@@ -64,7 +66,7 @@ svg.chart circle.pt:hover { stroke:var(--ink); }
 .escala div { border-radius:var(--r); padding:10px 12px; color:#fff; }
 .escala div b { display:block; font-size:14px; }
 .escala div span { font-size:12px; opacity:.95; }
-.escala .e-ed { color:var(--ink); }
+.escala .e-i, .escala .e-ed { color:var(--ink); }
 
 table.res td.n { white-space:nowrap; }
 
