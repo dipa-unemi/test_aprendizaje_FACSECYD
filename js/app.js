@@ -133,8 +133,8 @@
     h += `<div class="kpis k4">
       ${kpi("Estudiantes evaluados", E.toLocaleString("es-EC"), `de <b>${H.toLocaleString("es-EC")}</b> habilitados`, "users", "Estudiantes que rindieron el test (primer intento) frente a los estudiantes regulares habilitados en el SGA.")}
       ${kpi("Cobertura de la Facultad", pct(E / H * 100), `${H - E} habilitados no rindieron`, "chart", "Evaluados ÷ habilitados × 100, sumando las seis carreras.")}
-      ${kpi("Carreras con meta en todas sus competencias", `${meta100}<small> de 6</small>`, `${sso} de 6 con promedio en S o SO`, "target", "Meta del Plan de Evaluación: al menos 70 % de los estudiantes en Satisfactorio o Sobresaliente en cada competencia.")}
-      ${kpi("Competencias con alerta académica", `${alertas}<small> de ${compTot}</small>`, "dictamen Meta no alcanzada", "alert", "Competencias (CE y CG) de las seis carreras en las que menos del 70 % de los estudiantes alcanza Satisfactorio o Sobresaliente.")}
+      ${kpi("Carreras con meta en todas sus competencias", `${meta100}<small> de 6</small>`, `${sso} de 6 con promedio en S o SO`, "target", "Meta del Plan de Evaluación: al menos 70% de los estudiantes en Satisfactorio o Sobresaliente en cada competencia.")}
+      ${kpi("Competencias con alerta académica", `${alertas}<small> de ${compTot}</small>`, "dictamen Meta no alcanzada", "alert", "Competencias (CE y CG) de las seis carreras en las que menos del 70% de los estudiantes alcanza Satisfactorio o Sobresaliente.")}
     </div>`;
     // promedio global
     const barras = cs.map(c => {
@@ -148,7 +148,7 @@
       return `<div class="srow" data-car="${c.clave}"><span class="sl">${esc(nomCar(c))}</span>${stack(p, "", nomCar(c))}<span class="sv">${pct(x.dist.Satisfactorio.pct + x.dist.Sobresaliente.pct)}</span></div>`;
     }).join("");
     h += `<div class="grid2">
-      ${panel("Promedio global de cohorte por carrera", `<div class="hb">${barras}</div>`, "Promedio del % global de los estudiantes (promedio de sus competencias específicas). La línea naranja marca el 70 % (inicio de Satisfactorio).", t)}
+      ${panel("Promedio global de cohorte por carrera", `<div class="hb">${barras}</div>`, "Promedio del % global de los estudiantes (promedio de sus competencias específicas). La línea naranja marca el 70% (inicio de Satisfactorio).", t)}
       ${panel("Distribución de estudiantes por nivel de desempeño", leyendaNiveles() + stacks, "Porcentaje de evaluados en cada nivel según su % global. A la derecha, % en Satisfactorio o Sobresaliente.", t)}
     </div>`;
     // meta y cobertura
@@ -162,7 +162,7 @@
         <span class="ht"><span class="hf" style="width:${x.cobertura}%;background:var(--az-4)"></span></span></div>`;
     }).join("");
     h += `<div class="grid2">
-      ${panel("Competencias que alcanzan la meta", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Específicas</th><th class="n">Genéricas</th><th class="n">Total</th><th class="n">% cumplimiento</th></tr></thead><tbody>${filasMeta}</tbody></table></div>`, "Competencias con 70 % o más de estudiantes en Satisfactorio o Sobresaliente.", t)}
+      ${panel("Competencias que alcanzan la meta", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Específicas</th><th class="n">Genéricas</th><th class="n">Total</th><th class="n">% cumplimiento</th></tr></thead><tbody>${filasMeta}</tbody></table></div>`, "Competencias con 70% o más de estudiantes en Satisfactorio o Sobresaliente.", t)}
       ${panel("Cobertura por carrera", `<div class="hb">${cob}</div>`, "Evaluados ÷ habilitados × 100.", t)}
     </div>`;
     h += lectura(lecturaGeneral(t));
@@ -220,7 +220,7 @@
       ${panel("Estadísticos del resultado global", desc, "pp = puntos porcentuales.", t)}
     </div>`;
     h += panel("Competencias evaluadas: logro y cumplimiento de la meta", fichasComp(x),
-      "Una ficha por competencia: su enunciado, el promedio de logro de la cohorte, el % de estudiantes en Satisfactorio o Sobresaliente frente a la meta del 70 % y los ítems que la evalúan con su % de aciertos.", t);
+      "Una ficha por competencia: su enunciado, el promedio de logro de la cohorte, el % de estudiantes en Satisfactorio o Sobresaliente frente a la meta del 70% y los ítems que la evalúan con su % de aciertos.", t);
     h += panel("Mapa ítem–competencia", mapaItems(x),
       "Mapeo del test: cada columna es un ítem (por su código) y cada fila una competencia. La celda marcada indica que el ítem evalúa esa competencia; su color, el % de aciertos del ítem en la misma escala de niveles.", t);
     return h;
@@ -241,13 +241,13 @@
         <p class="enun">${esc(k.texto || "Sin enunciado registrado")}</p>
         <div class="fnums">
           <div><span class="lbl">Promedio de logro</span><span class="v">${pct(k.promedio)}</span><span class="s">${k.nivel}</span></div>
-          <div><span class="lbl">En Satisfactorio o Sobresaliente</span><span class="v">${pct(k.indicador)}</span><span class="s">meta 70 %</span></div>
+          <div><span class="lbl">En Satisfactorio o Sobresaliente</span><span class="v">${pct(k.indicador)}</span><span class="s">meta 70%</span></div>
         </div>
-        <div class="metabar" data-tip="${esc(`<div class="tt">${k.cra}</div><div class="r"><b>${pct(k.indicador)}</b>&nbsp;<span>en S o SO (meta 70 %)</span></div>`)}"><span class="f" style="width:${k.indicador}%"></span><span class="m" style="left:70%"></span></div>
+        <div class="metabar" data-tip="${esc(`<div class="tt">${k.cra}</div><div class="r"><b>${pct(k.indicador)}</b>&nbsp;<span>en S o SO (meta 70%)</span></div>`)}"><span class="f" style="width:${k.indicador}%"></span><span class="m" style="left:70%"></span></div>
         ${stack(k.pct, "sm", k.cra)}
         <div class="fitems"><span class="lbl">${its.length} ${its.length === 1 ? "ítem" : "ítems"}${k.items < 6 ? ' <span class="ref" data-tip="Evaluada con menos de seis ítems: un acierto o un error cambia mucho el logro; el resultado es referencial.">referencial</span>' : ""}</span><div class="chips">${chips}</div></div>
       </article>`;
-    }).join("") + "</div>" + '<p class="nota-pie">El color del punto de cada ítem indica su % de aciertos con la escala de niveles (I menos de 50 %, ED 50 a 69 %, S 70 a 89 %, SO 90 % o más). Borde naranja: discriminación negativa (revisar la clave).</p>';
+    }).join("") + "</div>" + '<p class="nota-pie">El color del punto de cada ítem indica su % de aciertos con la escala de niveles (I menos de 50%, ED 50 a 69%, S 70 a 89%, SO 90% o más). Borde naranja: discriminación negativa (revisar la clave).</p>';
   }
 
   function mapaItems(x) {
@@ -284,11 +284,11 @@
     if (st.car) {
       const c = carrera(st.car), x = T(c);
       const barras = x.competencias.map(k => `<div class="hrow" data-tip="${esc(`<div class="tt">${k.cra} (${k.tipo})</div><div class="r"><b>${pct(k.indicador)}</b>&nbsp;<span>en Satisfactorio o Sobresaliente</span></div><div class="nota">${esc(k.texto || "")}</div>`)}">
-        <span class="hl">${k.cra} <small>${k.tipo} | ${k.items} ítems</small></span><span class="hv">${pct(k.indicador)} ${estadoMeta(k.cumple)}</span>
+        <span class="hl">${k.cra} <small>${k.tipo} | ${k.items} ${k.items === 1 ? "ítem" : "ítems"}</small></span><span class="hv">${pct(k.indicador)} ${estadoMeta(k.cumple)}</span>
         <span class="ht"><span class="hf" style="width:${k.indicador}%;background:${k.cumple ? "var(--az-3)" : "var(--mal)"}"></span><span class="hg meta" style="left:${META}%"></span></span></div>`).join("");
       const sol = x.competencias.filter(k => k.tipo === "CG").map(k => `${k.cra}: ítems de ${k.vinculo.length ? k.vinculo.join(", ") : "ninguna CE (ítems propios)"}`).join(" | ");
       return vhead("comp", `Competencias y metas - ${esc(nomCar(c))} - ${t}`, "Indicador de la meta por competencia: % de estudiantes en Satisfactorio o Sobresaliente.") +
-        panel("Indicador de la meta por competencia", `<div class="hb">${barras}</div>`, "La línea vertical marca la meta del 70 %. En naranja, competencias con alerta académica.", t) +
+        panel("Indicador de la meta por competencia", `<div class="hb">${barras}</div>`, "La línea vertical marca la meta del 70%. En naranja, competencias con alerta académica.", t) +
         panel("Relación entre competencias genéricas y específicas", `<p style="font-size:12.5px;color:var(--ink2)">${esc(sol)}</p>`, "Cuando una CG comparte todos sus ítems con una sola CE, su resultado repite el de esa CE y no es evidencia independiente.") +
         panel("Detalle por competencia", tablaComp(x), "", t);
     }
@@ -298,7 +298,7 @@
       fl.map(([c, k]) => `<tr data-car="${c.clave}"><td class="ind">${esc(nomCar(c))}</td><td data-tip="${esc(k.texto || "")}">${k.cra} ${k.items < 6 ? '<span class="ref">referencial</span>' : ""}</td><td class="tipo">${k.tipo}</td><td class="n">${k.items}</td><td class="n">${pct(k.promedio)}</td><td class="n"><b>${pct(k.indicador)}</b></td><td>${stack(k.pct, "sm", k.cra)}</td></tr>`).join("") +
       "</tbody></table></div>" : '<div class="empty"><b>Sin alertas</b>Todas las competencias alcanzan la meta en este test.</div>';
     return vhead("comp", `Competencias y metas - ${t}`, "Competencias con dictamen Meta no alcanzada en las seis carreras. Elija una carrera para ver todas sus competencias.") +
-      panel(`Competencias con alerta académica (${fl.length})`, tabla, "Menos del 70 % de los estudiantes en Satisfactorio o Sobresaliente. Pulse una fila para ver la carrera.", t);
+      panel(`Competencias con alerta académica (${fl.length})`, tabla, "Menos del 70% de los estudiantes en Satisfactorio o Sobresaliente. Pulse una fila para ver la carrera.", t);
   }
 
   // ------------------------------------------------------------ calidad del instrumento
@@ -311,7 +311,7 @@
       }).join("");
       return vhead("items", `Calidad del instrumento - ${t}`, "Indicadores del análisis de ítems por carrera. Elija una carrera para ver cada ítem.") +
         panel("Indicadores de calidad por carrera", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Ítems</th><th class="n">KR-20</th><th class="n">p > 0,90</th><th class="n">r < 0,20 o NC</th><th class="n">r negativo</th><th class="n">&lt; 50% aciertos</th><th class="n">Puntaje máximo</th></tr></thead><tbody>${fl}</tbody></table></div>`,
-          "p: proporción de aciertos (referencia 0,20 a 0,90). r: discriminación punto-biserial corregida (referencia ≥ 0,20; negativa = posible clave errónea). KR-20: consistencia interna (referencia ≥ 0,70). NC: no calculable (todos acertaron).", t);
+          "p: proporción de aciertos (referencia 0,20 a 0,90). r: discriminación punto-biserial corregida (valor recomendado ≥ 0,20; negativa = posible clave errónea). KR-20: consistencia interna (valor recomendado ≥ 0,70). NC: no calculable (todos acertaron).", t);
     }
     const c = carrera(st.car), x = T(c);
     return vhead("items", `Calidad del instrumento - ${esc(nomCar(c))} - ${t}`, `${x.k} ítems | KR-20 = ${f2(x.kr20)}`) +
@@ -370,10 +370,10 @@
     }));
     return vhead("apl", "Condiciones de aplicación", "Fechas y sesiones reales (primer y último intento registrado en Moodle), intentos, duración y preguntas sin responder.") +
       panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
-        "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera solo el primer intento; la pregunta sin responder se procesa como incorrecta.") +
+        "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera el primer intento (excepción: un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas por un corte de energía); la pregunta sin responder se procesa como incorrecta.") +
       lectura([
         "Tres carreras presenciales aplicaron cada test en varias sesiones por jornada con la misma forma, y las carreras en línea mantuvieron el test abierto durante varias horas: ambas situaciones aumentan el riesgo de que los ítems circulen antes de rendirlos.",
-        "La mediana de duración (de 18 a 36 minutos) está muy por debajo de los 60 a 90 minutos que propone la Guía Metodológica para la Gestión Integral del Test de Aprendizaje.",
+        "Los estudiantes emplearon en promedio de 20,7 a 34,3 minutos, con medianas de 17,9 a 36,2 minutos, de los 90 minutos disponibles por intento.",
         "Solo Administración de Empresas configuró un único intento; ninguna carrera configuró las preguntas como de respuesta obligatoria.",
       ]);
   }
@@ -387,14 +387,14 @@
         <tr><td class="ind">% de logro por competencia</td><td>Aciertos ÷ ítems de la competencia × 100 (por estudiante).</td></tr>
         <tr><td class="ind">% global del estudiante</td><td>Promedio de sus competencias específicas (CE); las genéricas (CG) se informan por separado.</td></tr>
         <tr><td class="ind">Promedio global de cohorte</td><td>Promedio del % global de los estudiantes evaluados.</td></tr>
-        <tr><td class="ind">Meta de la competencia</td><td>Al menos el 70 % de los estudiantes en Satisfactorio o Sobresaliente (Plan de Evaluación de Competencias de cada carrera). Si no se alcanza: Meta no alcanzada (alerta académica).</td></tr>
+        <tr><td class="ind">Meta de la competencia</td><td>Al menos el 70% de los estudiantes en Satisfactorio o Sobresaliente (Plan de Evaluación de Competencias de cada carrera). Si no se alcanza: Meta no alcanzada (alerta académica).</td></tr>
         <tr><td class="ind">Cobertura</td><td>Evaluados ÷ habilitados × 100. Habilitados: estudiantes regulares de cuarto (TA1) o séptimo nivel (TA2) según el SGA.</td></tr>
         <tr><td class="ind">Calidad de los ítems</td><td>Dificultad p (0,20 a 0,90), discriminación r punto-biserial corregida (≥ 0,20), consistencia interna KR-20 (≥ 0,70).</td></tr>
       </tbody></table></div>`) +
       panel("Criterios de procesamiento", `<ul style="font-size:13px;color:var(--ink2);padding-left:18px;line-height:1.6">
-        <li>Se considera solo el primer intento de cada estudiante.</li>
+        <li>Se considera el primer intento de cada estudiante; la única excepción es un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas por un corte de energía (se usó el segundo).</li>
         <li>La pregunta sin respuesta se procesa como incorrecta; cada ítem vale un punto.</li>
-        <li>No se anularon ítems ni se corrigieron claves.</li>
+        <li>No se anularon ítems. Se corrigió una clave: ECOP0218 de Economía presencial (TA2), de B (errónea en Moodle) a D.</li><li>Las competencias con menos de seis ítems tienen dictamen referencial: orienta, pero no permite una conclusión firme.</li>
         <li>Cada carrera evaluó sus propias competencias con su propio banco de ítems: los resultados por competencia no se comparan entre carreras.</li>
         <li>El TA1 y el TA2 se aplicaron a cohortes distintas: cada test se interpreta de manera independiente.</li>
         <li>Este dashboard contiene solo datos agregados por carrera, competencia e ítem; no contiene información de personas.</li></ul>`) +
