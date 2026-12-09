@@ -311,7 +311,7 @@
       }).join("");
       return vhead("items", `Calidad del instrumento - ${t}`, "Indicadores del análisis de ítems por carrera. Elija una carrera para ver cada ítem.") +
         panel("Indicadores de calidad por carrera", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Ítems</th><th class="n">KR-20</th><th class="n">p > 0,90</th><th class="n">r < 0,20 o NC</th><th class="n">r negativo</th><th class="n">&lt; 50% aciertos</th><th class="n">Puntaje máximo</th></tr></thead><tbody>${fl}</tbody></table></div>`,
-          "p: proporción de aciertos (referencia 0,20 a 0,90). r: discriminación punto-biserial corregida (valor recomendado ≥ 0,20; negativa = posible clave errónea). KR-20: consistencia interna (valor recomendado ≥ 0,70). NC: no calculable (todos acertaron).", t);
+          "p: proporción de aciertos (referencia 0,20 a 0,90). r: discriminación punto-biserial corregida (valor de referencia ≥ 0,20; negativa = posible clave errónea). KR-20: consistencia interna (valor de referencia ≥ 0,70). NC: no calculable (todos acertaron).", t);
     }
     const c = carrera(st.car), x = T(c);
     return vhead("items", `Calidad del instrumento - ${esc(nomCar(c))} - ${t}`, `${x.k} ítems | KR-20 = ${f2(x.kr20)}`) +
