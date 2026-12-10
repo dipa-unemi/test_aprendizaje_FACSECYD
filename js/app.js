@@ -366,13 +366,13 @@
     D.carreras.forEach(c => ["TA1", "TA2"].forEach(t => {
       const x = T(c, t);
       const ses = x.sesiones.filter(s => s.n > 1).map(s => `${s.ini}–${s.fin} (${s.n})`).join(", ");
-      filas.push(`<tr class="${st.car === c.clave ? "hl" : ""}"><td class="ind">${esc(nomCar(c))}</td><td>${t}</td><td>${x.sesiones[0].dia}</td><td>${ses}</td><td class="n">${x.intentos === 1 ? "1" : "Ilimitados"}</td><td class="n">${x.multi_intento}</td><td class="n">${f1(x.mediana_duracion)}</td><td class="n">${x.omitidas} (${x.est_con_omitidas} est.)</td></tr>`);
+      filas.push(`<tr class="${st.car === c.clave ? "hl" : ""}"><td class="ind">${esc(nomCar(c))}</td><td>${t}</td><td>${x.sesiones[0].dia}</td><td>${ses}</td><td class="n">${x.intentos === 1 ? "1" : "Ilimitados"}</td><td class="n">${x.multi_intento}</td><td class="n">${f1(x.promedio_duracion)} / ${f1(x.mediana_duracion)}</td><td class="n">${x.omitidas} (${x.est_con_omitidas} est.)</td></tr>`);
     }));
     return vhead("apl", "Condiciones de aplicación", "Fechas y sesiones reales (primer y último intento registrado en Moodle), intentos, duración y preguntas sin responder.") +
-      panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
+      panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Duración promedio / mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
         "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera el primer intento (excepción: un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas; se consideró el segundo); la pregunta sin responder se procesa como incorrecta.") +
       lectura([
-        "Tres carreras presenciales aplicaron cada test en varias sesiones por jornada con la misma forma, y las carreras en línea mantuvieron el test abierto durante varias horas: ambas situaciones aumentan el riesgo de que los ítems circulen antes de rendirlos.",
+        "Tres carreras presenciales aplicaron cada test en varias sesiones por jornada con la misma forma, y Economía en línea mantuvo el test abierto durante varias horas (6 en el TA1 y 16 en el TA2); en Turismo en línea, Moodle mantuvo el test disponible hasta el 30 de noviembre, aunque todos los estudiantes rindieron su primer intento en la sesión programada. Ambas situaciones aumentan el riesgo de que los ítems circulen antes de rendirlos, aunque los datos no permiten confirmarlo.",
         "Los estudiantes emplearon en promedio de 20,7 a 34,3 minutos, con medianas de 17,9 a 36,2 minutos, de los 90 minutos disponibles por intento.",
         "Solo Administración de Empresas configuró un único intento; ninguna carrera configuró las preguntas como de respuesta obligatoria.",
       ]);
