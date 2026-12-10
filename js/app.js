@@ -370,7 +370,7 @@
     }));
     return vhead("apl", "Condiciones de aplicación", "Fechas y sesiones reales (primer y último intento registrado en Moodle), intentos, duración y preguntas sin responder.") +
       panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
-        "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera el primer intento (excepción: un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas por un corte de energía); la pregunta sin responder se procesa como incorrecta.") +
+        "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera el primer intento (excepción: un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas; se consideró el segundo); la pregunta sin responder se procesa como incorrecta.") +
       lectura([
         "Tres carreras presenciales aplicaron cada test en varias sesiones por jornada con la misma forma, y las carreras en línea mantuvieron el test abierto durante varias horas: ambas situaciones aumentan el riesgo de que los ítems circulen antes de rendirlos.",
         "Los estudiantes emplearon en promedio de 20,7 a 34,3 minutos, con medianas de 17,9 a 36,2 minutos, de los 90 minutos disponibles por intento.",
@@ -392,7 +392,7 @@
         <tr><td class="ind">Calidad de los ítems</td><td>Dificultad p (0,20 a 0,90), discriminación r punto-biserial corregida (≥ 0,20), consistencia interna KR-20 (≥ 0,70).</td></tr>
       </tbody></table></div>`) +
       panel("Criterios de procesamiento", `<ul style="font-size:13px;color:var(--ink2);padding-left:18px;line-height:1.6">
-        <li>Se considera el primer intento de cada estudiante; la única excepción es un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas por un corte de energía (se usó el segundo).</li>
+        <li>Se considera el primer intento de cada estudiante; la única excepción es un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas (se usó el segundo).</li>
         <li>La pregunta sin respuesta se procesa como incorrecta; cada ítem vale un punto.</li>
         <li>No se anularon ítems. Se corrigió una clave: ECOP0218 de Economía presencial (TA2), de B (errónea en Moodle) a D.</li><li>Las competencias con menos de seis ítems tienen dictamen referencial: orienta, pero no permite una conclusión firme.</li>
         <li>Cada carrera evaluó sus propias competencias con su propio banco de ítems: los resultados por competencia no se comparan entre carreras.</li>
