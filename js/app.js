@@ -75,7 +75,7 @@
   }
   const panel = (titulo, cuerpo, nota = "", tag = "", tip = "") =>
     `<section class="panel"><div class="ph"><h3>${titulo}</h3>${tag ? `<span class="tag">${tag}</span>` : ""}${tip ? info(tip) : ""}</div>${nota ? `<p class="ph-note">${nota}</p>` : '<div style="height:8px"></div>'}${cuerpo}</section>`;
-  const vhead = (icon, titulo, sub) => `<div class="vhead"><span class="ic">${ico[icon]}</span><div><h2>${titulo}</h2><p>${sub}</p></div></div>`;
+  const vhead = (icon, titulo, sub) => `<div class="vhead"><span class="ic">${ico[icon]}</span><div><h2>${titulo}</h2>${sub ? `<p>${sub}</p>` : ""}</div></div>`;
   const lectura = items => `<div class="lectura"><h3>${ico.idea} Lectura de los resultados</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
 
   // ------------------------------------------------------------ filtros y navegación
@@ -83,7 +83,7 @@
     const fc = $("#fCarrera"), ft = $("#fTest"), fp = $("#fPeriodo");
     fc.innerHTML = '<option value="">Todas las carreras</option>' + D.carreras.map(c => `<option value="${c.clave}">${esc(nomCar(c))}</option>`).join("");
     ft.innerHTML = '<option value="TA1">TA1 (cuarto nivel)</option><option value="TA2">TA2 (séptimo nivel)</option>';
-    fp.innerHTML = `<option value="2S">${esc(D2.periodo)}</option>` + (D1 ? `<option value="1S">${esc(D1.periodo)} (1.ª aplicación)</option>` : "");
+    fp.innerHTML = `<option value="2S">${esc(D2.periodo)}</option>` + (D1 ? `<option value="1S">${esc(D1.periodo)}</option>` : "");
     fp.disabled = !D1;
     fp.addEventListener("change", () => { st.per = fp.value; render(); });
     fc.addEventListener("change", () => { st.car = fc.value; render(); });
@@ -453,7 +453,7 @@
       const ce2 = cs.reduce((a, c) => a + H(c).ce_cumple, 0), ce2t = cs.reduce((a, c) => a + H(c).ce_eval, 0);
       const rep = cs.reduce((a, c) => a + H(c).rep.n, 0), kt = cs.reduce((a, c) => a + H(c).s2.k, 0);
       const techo = x => x.pct_puntaje_max >= 40;
-      let h = vhead("hist", `Comparación con la primera aplicación - ${t}`, `${P1}: abril-agosto 2026. ${P2}: periodo ${D2.periodo}.`) + aviso;
+      let h = vhead("hist", `Comparación con la primera aplicación - ${t}`, "") + aviso;
       h += `<div class="kpis k4">
         ${kpi("Carreras que suben su promedio", `${suben}<small> de 6</small>`, "promedio global de cohorte", "chart")}
         ${kpi("Competencias específicas en la meta", `${ce2}<small> de ${ce2t}</small>`, `1.ª aplicación: <b>${ce1} de ${ce1t}</b>`, "target", "Competencias específicas con 70% o más de estudiantes en Satisfactorio o Sobresaliente, sumando las seis carreras.")}
@@ -490,7 +490,7 @@
       return h;
     }
     const c = D2.carreras.find(z => z.clave === st.car), X = c.hist, x = X.tests[t], a = x.s1, b = x.s2, r = x.rep;
-    let h = vhead("hist", `${esc(nomCar(c))} - Comparación con la primera aplicación`, `${P1}: informe No. ${X.informe}. ${P2}: periodo ${D2.periodo}.`) + aviso;
+    let h = vhead("hist", `${esc(nomCar(c))} - Comparación con la primera aplicación`, "") + aviso;
     h += `<div class="kpis k4">
       ${kpi("Promedio global", pct(b.promedio), `1.ª: <b>${pct(a.promedio)}</b> ${trend(b.promedio - a.promedio, true, " pp")}`, "target")}
       ${kpi("En Satisfactorio o Sobresaliente", pct(b.s_so), `1.ª: <b>${pct(a.s_so)}</b> ${trend(b.s_so - a.s_so, true, " pp")}`, "users")}
