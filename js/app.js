@@ -30,6 +30,7 @@
     users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/></svg>',
     target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
     alert: '<svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+    hist: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg>',
     chart: '<svg viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="5" y="11" width="3" height="7"/><rect x="11" y="6" width="3" height="12"/><rect x="17" y="14" width="3" height="4"/></svg>',
   };
   const VISTAS = [
@@ -38,6 +39,7 @@
     { id: "comp", n: "2", t: "Competencias y metas", i: "comp" },
     { id: "items", n: "3", t: "Calidad del instrumento", i: "items" },
     { id: "apl", n: "4", t: "Condiciones de aplicación", i: "apl" },
+    { id: "hist", n: "5", t: "Comparación con el 1S 2026", i: "hist" },
     { sep: true },
     { id: "met", n: "", t: "Metodología", i: "met" },
   ];
@@ -115,7 +117,7 @@
     $("#fCarrera").value = st.car; $("#fTest").value = st.test;
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === st.vista));
     $("#tip").classList.remove("on");
-    const v = { general: vGeneral, carrera: vCarrera, comp: vComp, items: vItems, apl: vApl, met: vMet }[st.vista];
+    const v = { general: vGeneral, carrera: vCarrera, comp: vComp, items: vItems, apl: vApl, hist: vHist, met: vMet }[st.vista];
     $("#vista").innerHTML = v();
   }
 
@@ -378,6 +380,152 @@
       ]);
   }
 
+  // ------------------------------------------------------------ comparación con la primera aplicación (1S 2026)
+  const P1 = "1.ª aplicación (1S 2026)", P2 = "2.ª aplicación (2S 2026)";
+  const trend = (d, fav = true, suf = "", dec = 1) => {
+    if (d == null) return "";
+    const k = 10 ** dec, r = Math.round(d * k) / k, cls = r === 0 ? "neu" : (r > 0) === fav ? "fav" : "desf";
+    return `<span class="trend ${cls}">${r > 0 ? "▲ +" : r < 0 ? "▼ " : "= "}${(Math.abs(r) === 0 ? 0 : r).toFixed(dec).replace(".", ",")}${suf}</span>`;
+  };
+  // fila "antes → ahora" sobre una escala 0-100
+  function dbRow(lbl, a, b, extra = "", meta = false, attrs = "") {
+    const lo = a == null ? b : Math.min(a, b), hi = a == null ? b : Math.max(a, b);
+    const tip = `<div class="tt">${esc(lbl.replace(/<[^>]+>/g, ""))}</div><div class="r"><i style="border-color:var(--na-2)"></i><span>${P1}</span> <b>${a == null ? "no evaluada" : pct(a)}</b></div><div class="r"><i style="border-color:var(--az-1)"></i><span>${P2}</span> <b>${pct(b)}</b></div>`;
+    return `<div class="hrow db" ${attrs} data-tip="${esc(tip)}"><span class="hl">${lbl}</span><span class="hv">${a == null ? "—" : pct(a)} → ${pct(b)} ${a == null ? '<span class="trend neu">nueva</span>' : trend(b - a)}${extra}</span>
+      <span class="ht">${meta ? `<span class="hg meta" style="left:${META}%"></span>` : ""}<span class="seg" style="left:${lo}%;width:${hi - lo}%"></span>${a == null ? "" : `<span class="m1" style="left:${a}%"></span>`}<span class="m2" style="left:${b}%"></span></span></div>`;
+  }
+  const leyendaDb = `<div class="legend"><span><i class="dot m1"></i>${P1}</span><span><i class="dot m2"></i>${P2}</span></div>`;
+  const HIST_TXT = {
+    ADM: ["En el TA1 el promedio global subió de 70,7% a 84,0% y las competencias específicas que alcanzan la meta pasaron de ninguna a tres de cuatro; C/RA2 pasó de 26,2% a 75,0% de estudiantes en Satisfactorio o Sobresaliente.",
+      "La mejora coincide con más estudiantes con el puntaje máximo (de 0,4% a 35,7% en el TA1) y con un alza de 23,5 puntos porcentuales en los 8 ítems repetidos del TA1, que ahora tienen más aciertos que los ítems nuevos (89,5% frente a 81,2%).",
+      "C/RA1 es la única competencia específica que no alcanzó la meta en ninguna de las cuatro mediciones (TA1 y TA2 de las dos aplicaciones).",
+      "Siete de los 11 ítems repetidos se mapearon a otra competencia específica: conviene confirmar el mapeo."],
+    TURP: ["En el TA1 de la 1.ª aplicación los 60 evaluados obtuvieron 100%: ese test no diferenciaba niveles de logro. El TA1 actual, con ítems nuevos, sí lo hace (KR-20 de 0,88); su promedio de 91,2% no indica un retroceso.",
+      "En el TA2, que repite 19 de sus 24 ítems, el promedio subió de 81,8% a 89,8% y las competencias específicas en la meta pasaron de una a tres; C/RA4 queda por debajo de la meta en las dos aplicaciones.",
+      "Con 17 y 9 evaluados en esta aplicación, un solo estudiante cambia de forma apreciable los porcentajes."],
+    TURL: ["Los resultados son prácticamente iguales: en el TA1, 96,0% en las dos aplicaciones; en el TA2, de 97,1% a 99,6%.",
+      "El efecto techo se acentuó en el TA2: 82,6% de estudiantes con el puntaje máximo (65,3% antes) y KR-20 de 0,31 (0,85 antes); ese test ya no diferencia niveles de logro.",
+      "Los ítems repetidos mantienen sus aciertos, porque ya eran respondidos correctamente por casi todos los estudiantes."],
+    ECOL: ["En el TA1 el promedio subió de 85,5% a 93,8% y pasó de Satisfactorio a Sobresaliente; en el TA2, de 94,6% a 96,7%.",
+      "La mejora del TA1 coincide con más efecto techo (49,4% de estudiantes con el puntaje máximo, frente a 16,9%) y con la reutilización de 12 de sus 24 ítems, cuyos aciertos subieron de 84,7% a 94,9%.",
+      "En la 1.ª aplicación cada test tenía 20 ítems y evaluaba dos competencias específicas; en esta, 24 ítems y las cuatro."],
+    ECOP: ["Los dos test repiten sus 30 ítems de la 1.ª aplicación. El promedio subió de 64,2% a 89,9% en el TA1 y de 65,8% a 87,0% en el TA2: de En desarrollo a Satisfactorio.",
+      "Al mismo tiempo, la mediana de duración bajó a la mitad (de 49,7 a 25,5 minutos en el TA1 y a 25,4 en el TA2) y los ítems con más del 90% de aciertos pasaron de 2 a 15 (TA1) y de 1 a 14 (TA2). Esta combinación es compatible con que los ítems fueran conocidos de antemano, aunque los datos no permiten confirmarlo.",
+      "C/RA2 del TA1 pasó de 12,5% a 86,5% de estudiantes en Satisfactorio o Sobresaliente con los mismos ítems."],
+    CONTA: ["Los test repiten 17 de 18 ítems (TA1) y los 24 ítems (TA2) de la 1.ª aplicación, y los resultados casi no cambiaron: de 60,9% a 62,3% en el TA1 y de 72,7% a 75,2% en el TA2.",
+      "En el TA1 ninguna competencia específica alcanza la meta en las dos aplicaciones; en el TA2, C/RA3 pasó a alcanzarla (de 46,5% a 75,7%).",
+      "A diferencia de Economía presencial, la reutilización de los ítems no se tradujo en resultados más altos."],
+  };
+
+  function vHist() {
+    const t = st.test, cs = D.carreras;
+    const aviso = `<div class="aviso-info"><b>Cómo leer</b><span>Se comparan dos aplicaciones con cohortes distintas y con test que cambiaron en parte. Los indicadores de la 1.ª aplicación se recalcularon desde su base de datos con los mismos criterios de este dashboard (pueden diferir de los informes de ese periodo, que promediaban también las competencias genéricas). Las diferencias describen el resultado de cada cohorte con su test: no son, por sí solas, evidencia de progreso o retroceso formativo.</span></div>`;
+    if (!st.car) {
+      const H = c => c.hist.tests[t];
+      const suben = cs.filter(c => H(c).s2.promedio > H(c).s1.promedio).length;
+      const ce1 = cs.reduce((a, c) => a + H(c).ce_cumple_1s, 0), ce1t = cs.reduce((a, c) => a + H(c).ce_1s, 0);
+      const ce2 = cs.reduce((a, c) => a + H(c).ce_cumple, 0), ce2t = cs.reduce((a, c) => a + H(c).ce_eval, 0);
+      const rep = cs.reduce((a, c) => a + H(c).rep.n, 0), kt = cs.reduce((a, c) => a + H(c).s2.k, 0);
+      const techo = x => x.pct_puntaje_max >= 40;
+      let h = vhead("hist", `Comparación con la primera aplicación - ${t}`, `${P1}: abril-agosto 2026. ${P2}: periodo ${D.periodo}.`) + aviso;
+      h += `<div class="kpis k4">
+        ${kpi("Carreras que suben su promedio", `${suben}<small> de 6</small>`, "promedio global de cohorte", "chart")}
+        ${kpi("Competencias específicas en la meta", `${ce2}<small> de ${ce2t}</small>`, `1.ª aplicación: <b>${ce1} de ${ce1t}</b>`, "target", "Competencias específicas con 70% o más de estudiantes en Satisfactorio o Sobresaliente, sumando las seis carreras.")}
+        ${kpi("Ítems repetidos de la 1.ª aplicación", `${rep}<small> de ${kt}</small>`, `${pct(rep / kt * 100)} de los ítems de este test`, "items", "Ítems con el mismo enunciado (o con cambios menores, según el informe de la carrera) que un ítem de la 1.ª aplicación.")}
+        ${kpi("Carreras con efecto techo", `${cs.filter(c => techo(H(c).s2)).length}<small> de 6</small>`, `1.ª aplicación: <b>${cs.filter(c => techo(H(c).s1)).length} de 6</b>`, "alert", "40% o más de los evaluados con el puntaje máximo.")}
+      </div>`;
+      const prom = cs.map(c => dbRow(esc(nomCar(c)), H(c).s1.promedio, H(c).s2.promedio, "", false, `data-car="${c.clave}"`)).join("");
+      const sso = cs.map(c => dbRow(esc(nomCar(c)), H(c).s1.s_so, H(c).s2.s_so, "", true, `data-car="${c.clave}"`)).join("");
+      h += `<div class="grid2">
+        ${panel("Promedio global de cohorte", leyendaDb + `<div class="hb">${prom}</div>`, "Círculo naranja: 1.ª aplicación; círculo azul: 2.ª aplicación. Pulse una carrera para ver su detalle.", t)}
+        ${panel("Estudiantes en Satisfactorio o Sobresaliente", leyendaDb + `<div class="hb">${sso}</div>`, "Porcentaje de evaluados con % global de 70% o más. La línea vertical marca el 70%.", t)}
+      </div>`;
+      const fl = cs.map(c => {
+        const x = H(c), a = x.s1, b = x.s2, r = x.rep;
+        return `<tr data-car="${c.clave}"><td class="ind">${esc(nomCar(c))}</td><td class="n">${a.evaluados} → ${b.evaluados}</td>
+          <td class="n">${pct(a.promedio)} → <b>${pct(b.promedio)}</b> ${trend(b.promedio - a.promedio)}</td>
+          <td class="n">${x.ce_cumple_1s} de ${x.ce_1s} → <b>${x.ce_cumple} de ${x.ce_eval}</b></td>
+          <td class="n">${pct(a.pct_puntaje_max)} → ${pct(b.pct_puntaje_max)}</td>
+          <td class="n">${a.kr20 == null ? "NC" : f2(a.kr20)} → ${f2(b.kr20)}</td>
+          <td class="n">${f1(a.mediana_duracion)} → ${f1(b.mediana_duracion)}</td>
+          <td class="n"><b>${r.n}</b> de ${b.k}</td>
+          <td class="n">${r.n ? `${pct(r.p1)} → ${pct(r.p2)} ${trend(r.p2 - r.p1)}` : "—"}</td>
+          <td class="n">${r.nuevos == null ? "—" : pct(r.nuevos)}</td></tr>`;
+      }).join("");
+      h += panel("Indicadores de las dos aplicaciones por carrera", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Evaluados</th><th class="n">Promedio global</th><th class="n">CE en la meta</th><th class="n">Puntaje máximo</th><th class="n">KR-20</th><th class="n">Duración (min)</th><th class="n">Repetidos</th><th class="n">Aciertos repetidos</th><th class="n">Aciertos nuevos</th></tr></thead><tbody>${fl}</tbody></table></div>`,
+        "Cada celda: 1.ª aplicación → 2.ª aplicación. Duración: mediana del tiempo empleado. Repetidos: ítems de este test con el mismo enunciado que uno de la 1.ª aplicación. Aciertos: porcentaje promedio de aciertos de los ítems repetidos en cada aplicación y de los ítems nuevos en esta. NC: no calculable.", t);
+      h += lectura([
+        "<b>Economía presencial</b> repitió los 30 ítems de sus dos test y su promedio subió más de 20 puntos porcentuales (de En desarrollo a Satisfactorio), mientras la duración mediana bajó a la mitad. <b>Contabilidad</b> también repitió casi todos sus ítems, pero sus resultados casi no cambiaron: la reutilización de ítems no explica por sí sola un alza, aunque en Economía presencial el patrón es compatible con que los ítems fueran conocidos de antemano.",
+        "<b>Turismo presencial</b>: en el TA1 de la 1.ª aplicación los 60 evaluados obtuvieron 100%; el TA1 actual, con ítems nuevos, es la primera medición de la carrera que diferencia niveles de logro en ese tramo.",
+        "<b>Administración de Empresas</b> tiene la mejora más amplia del TA1 con un test mayormente nuevo (de 70,7% a 84,0%; de ninguna a tres competencias específicas en la meta), aunque sus 8 ítems repetidos subieron más que los nuevos.",
+        "<b>Turismo en línea</b> y <b>Economía en línea</b> ya estaban en el nivel Sobresaliente y el efecto techo se mantuvo o aumentó; en el TA2 de Turismo en línea la consistencia interna cayó de 0,85 a 0,31.",
+        "Para que la próxima comparación mida progreso formativo y no cambios del instrumento, conviene renovar los ítems, mantener el mismo número de ítems por competencia y aplicar el test en una sola sesión con un solo intento.",
+      ]);
+      return h;
+    }
+    const c = carrera(st.car), X = c.hist, x = X.tests[t], a = x.s1, b = x.s2, r = x.rep;
+    let h = vhead("hist", `${esc(nomCar(c))} - Comparación con la primera aplicación`, `${P1}: informe No. ${X.informe}. ${P2}: periodo ${D.periodo}.`) + aviso;
+    h += `<div class="kpis k4">
+      ${kpi("Promedio global", pct(b.promedio), `1.ª: <b>${pct(a.promedio)}</b> ${trend(b.promedio - a.promedio, true, " pp")}`, "target")}
+      ${kpi("En Satisfactorio o Sobresaliente", pct(b.s_so), `1.ª: <b>${pct(a.s_so)}</b> ${trend(b.s_so - a.s_so, true, " pp")}`, "users")}
+      ${kpi("Competencias específicas en la meta", `${x.ce_cumple}<small> de ${x.ce_eval}</small>`, `1.ª: <b>${x.ce_cumple_1s} de ${x.ce_1s}</b>`, "comp")}
+      ${kpi("Ítems repetidos", `${r.n}<small> de ${b.k}</small>`, r.n ? `aciertos ${pct(r.p1)} → ${pct(r.p2)}` : "test con ítems nuevos", "items", "Ítems de este test con el mismo enunciado que un ítem de la 1.ª aplicación.")}
+    </div>`;
+    const row = (lbl, fn, fav, dec) => {
+      const v = ["TA1", "TA2"].map(tt => { const z = X.tests[tt]; const p = fn(z.s1, z), q = fn(z.s2, z, true); return [p, q]; });
+      const cel = v => v == null ? "NC" : typeof v === "number" ? (dec === 2 ? f2(v) : dec === 0 ? String(v) : (dec === "%" ? pct(v) : f1(v))) : v;
+      const dl = (p, q) => typeof p === "number" && typeof q === "number" && fav != null ? trend(q - p, fav, "", dec === 2 ? 2 : 1) : "";
+      return `<tr><td class="ind">${lbl}</td>${v.map(([p, q]) => `<td class="n">${cel(p)}</td><td class="n"><b>${cel(q)}</b></td><td class="n">${dl(p, q)}</td>`).join("")}</tr>`;
+    };
+    const tabla = `<div class="tbl-wrap"><table class="res"><thead><tr><th>Indicador</th><th class="n">TA1 1.ª</th><th class="n">TA1 2.ª</th><th class="n">Cambio</th><th class="n">TA2 1.ª</th><th class="n">TA2 2.ª</th><th class="n">Cambio</th></tr></thead><tbody>
+      ${row("Ítems del test", s => s.k, null, 0)}
+      ${row("Competencias específicas evaluadas", (s, z, two) => two ? z.ce_eval : z.ce_1s, null, 0)}
+      ${row("Estudiantes evaluados", s => s.evaluados, null, 0)}
+      ${row("Promedio global de cohorte", s => s.promedio, true, "%")}
+      ${row("Nivel del promedio global", s => s.nivel, null)}
+      ${row("Mediana", s => s.mediana, true, "%")}
+      ${row("Desviación estándar (pp)", s => s.de, null, 1)}
+      ${row("En Satisfactorio o Sobresaliente", s => s.s_so, true, "%")}
+      ${row("En Insuficiente", s => s.insuf, false, "%")}
+      ${row("Estudiantes con el puntaje máximo", s => s.pct_puntaje_max, null, "%")}
+      ${row("Ítems con dificultad superior a 0,90", s => s.p_mayor_090, null, 0)}
+      ${row("Consistencia interna (KR-20)", s => s.kr20, true, 2)}
+      ${row("Competencias específicas en la meta", (s, z, two) => two ? `${z.ce_cumple} de ${z.ce_eval}` : `${z.ce_cumple_1s} de ${z.ce_1s}`, null)}
+      ${row("Duración mediana (min)", s => s.mediana_duracion, null, 1)}
+    </tbody></table></div>`;
+    h += panel("Indicadores globales de las dos aplicaciones", tabla, "pp: puntos porcentuales. Cambio en verde azulado cuando mejora el indicador y en naranja oscuro cuando empeora; la dispersión, el puntaje máximo y la duración no se califican. NC: no calculable (todos los estudiantes obtuvieron el mismo resultado).");
+    const comp = x.comp.map(k => dbRow(`${k.cra} <small>${k.i1 == null ? "" : k.i1 + " → "}${k.i2} ítems</small>`, k.m1, k.m2,
+      "", true)).join("");
+    h += `<div class="grid2">
+      ${panel("Competencias específicas: estudiantes en Satisfactorio o Sobresaliente", leyendaDb + `<div class="hb">${comp}</div>`, "Indicador de la meta de cada competencia específica en las dos aplicaciones. La línea vertical marca la meta del 70%. «Nueva»: no se evaluó en ese test en la 1.ª aplicación.", t)}
+      ${panel("Aciertos de los ítems repetidos y de los nuevos", repResumen(x, b.k), "Porcentaje promedio de aciertos de los ítems repetidos en cada aplicación y de los ítems nuevos en esta.", t)}
+    </div>`;
+    if (r.n) h += panel("Ítems repetidos de la 1.ª aplicación", repTabla(x), r.nota ? esc(r.nota) : "Ítems de este test con el mismo enunciado que un ítem de la 1.ª aplicación, con su código y su competencia en cada una.", t);
+    if (x.mismos) h += `<div class="aviso-prov"><b>Estudiantes que repiten el test</b><span>${x.mismos} de los ${b.evaluados} evaluados del ${t} ya habían rendido el ${t} en la 1.ª aplicación.</span></div>`;
+    h += lectura(HIST_TXT[c.clave] || []);
+    return h;
+  }
+
+  function repResumen(x, k) {
+    const r = x.rep;
+    if (!r.n) return '<div class="empty"><b>Sin ítems repetidos</b>Todos los ítems de este test son nuevos respecto de la 1.ª aplicación.</div>';
+    const res = `<div class="hb" style="margin-bottom:12px">
+      <div class="hrow"><span class="hl">Repetidos, en la 1.ª aplicación <small>${r.n} ítems</small></span><span class="hv">${pct(r.p1)}</span><span class="ht"><span class="hf" style="width:${r.p1}%;background:var(--na-2)"></span></span></div>
+      <div class="hrow"><span class="hl">Repetidos, en la 2.ª aplicación</span><span class="hv">${pct(r.p2)} ${trend(r.p2 - r.p1)}</span><span class="ht"><span class="hf" style="width:${r.p2}%;background:var(--az-1)"></span></span></div>
+      ${r.nuevos == null ? "" : `<div class="hrow"><span class="hl">Nuevos, en la 2.ª aplicación <small>${k - r.n} ítems</small></span><span class="hv">${pct(r.nuevos)}</span><span class="ht"><span class="hf" style="width:${r.nuevos}%;background:var(--az-4)"></span></span></div>`}
+    </div>`;
+    return res;
+  }
+
+  function repTabla(x) {
+    const r = x.rep;
+    const filas = r.items.map(i => {
+      const cambia = i.ce1.join() !== i.ce2.join();
+      return `<tr><td class="ind">${esc(i.c2)}</td><td>${esc(i.c1)}</td><td>${esc(i.ce1.join(", ") || "CG")}${cambia ? ` → <b>${esc(i.ce2.join(", ") || "CG")}</b> <span class="flag f-disc">cambió</span>` : ""}</td><td class="n">${pct(i.p1 * 100)}</td><td class="n"><b>${pct(i.p2 * 100)}</b></td><td class="n">${trend((i.p2 - i.p1) * 100)}</td></tr>`;
+    }).join("");
+    return `<div class="tbl-wrap"><table class="res"><thead><tr><th>Ítem</th><th>Código en la 1.ª</th><th>Competencia</th><th class="n">Aciertos 1.ª</th><th class="n">Aciertos 2.ª</th><th class="n">Cambio (pp)</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+  }
+
   // ------------------------------------------------------------ metodología
   function vMet() {
     const esc4 = [["Insuficiente (I)", "0% – 49%", "e-i", "var(--lv-i)"], ["En desarrollo (ED)", "50% – 69%", "e-ed", "var(--lv-ed)"], ["Satisfactorio (S)", "70% – 89%", "e-s", "var(--lv-s)"], ["Sobresaliente (SO)", "90% – 100%", "e-so", "var(--lv-so)"]];
@@ -397,6 +545,7 @@
         <li>No se anularon ítems. Se corrigió una clave: ECOP0218 de Economía presencial (TA2), de B (errónea en Moodle) a D.</li><li>Las competencias con menos de seis ítems tienen dictamen referencial: orienta, pero no permite una conclusión firme.</li>
         <li>Cada carrera evaluó sus propias competencias con su propio banco de ítems: los resultados por competencia no se comparan entre carreras.</li>
         <li>El TA1 y el TA2 se aplicaron a cohortes distintas: cada test se interpreta de manera independiente.</li>
+        <li>Comparación con la primera aplicación (abril-agosto 2026, 1S 2026): sus indicadores se recalcularon desde su base de datos con estos mismos criterios. Un ítem es repetido si su enunciado coincide con el de un ítem de la primera aplicación.</li>
         <li>Este dashboard contiene solo datos agregados por carrera, competencia e ítem; no contiene información de personas.</li></ul>`) +
       `<p class="nota-pie">Datos procesados por la Dirección de Innovación de Procesos Académicos. Actualizado: ${esc(D.generado)}.</p>`;
   }

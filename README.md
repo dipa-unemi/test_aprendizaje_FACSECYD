@@ -15,6 +15,7 @@ en proceso de acreditación ACBSP, en modalidad presencial y en línea.
 | 2. Competencias y metas | Qué competencias tienen alerta académica (menos del 70 % de estudiantes en Satisfactorio o Sobresaliente) y cómo se relacionan las competencias genéricas con las específicas |
 | 3. Calidad del instrumento | Consistencia interna (KR-20) y, para cada ítem, su dificultad, su discriminación y los distractores por revisar |
 | 4. Condiciones de aplicación | Fechas y sesiones reales de aplicación, intentos permitidos, duración y preguntas sin responder |
+| 5. Comparación con el 1S 2026 | Cómo cambiaron los resultados respecto de la primera aplicación (abril-agosto 2026): promedio global, estudiantes en Satisfactorio o Sobresaliente, competencias en la meta, efecto techo, consistencia interna y aciertos de los ítems repetidos frente a los nuevos |
 | Metodología | Escala de niveles de desempeño, indicadores y criterios de procesamiento |
 
 Cada vista presenta los indicadores con su resultado, los gráficos y una tabla de
@@ -31,6 +32,11 @@ resultados del test elegido.
   enunciado. El ícono **i** de cada indicador explica qué mide y de dónde sale.
 - La dirección del navegador guarda la vista, la carrera y el test, de modo que un
   enlace abre el tablero en ese mismo punto.
+
+En la comparación con el 1S 2026, los indicadores de la primera aplicación se
+recalcularon desde su base de datos con los mismos criterios del tablero. Las
+cohortes y parte de los ítems cambiaron, por lo que las diferencias describen el
+resultado de cada cohorte con su test y no son, por sí solas, progreso formativo.
 
 Cada carrera evaluó sus propias competencias con su propio banco de ítems: las
 carreras se comparan solo en sus indicadores globales y en el cumplimiento de sus

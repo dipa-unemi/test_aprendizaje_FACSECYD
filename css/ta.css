@@ -112,3 +112,13 @@ table.mapa tr.prow td { background:none; font-size:10px; color:var(--ink3); font
 table.mapa tr.prow th { font-weight:400; color:var(--ink3); }
 .ficha .chips { justify-content:flex-start; margin:0; }
 
+
+/* comparación con la primera aplicación: filas "antes → ahora" */
+.hrow.db .ht { overflow:visible; }
+.hrow.db .seg { position:absolute; top:4px; height:2px; background:var(--ink4); }
+.hrow.db .m1, .hrow.db .m2, .legend .dot { position:absolute; top:50%; width:12px; height:12px; border-radius:50%; transform:translate(-50%,-50%); box-sizing:border-box; }
+.hrow.db .m1, .legend .dot.m1 { background:#fff; border:2.5px solid var(--na-2); }
+.hrow.db .m2, .legend .dot.m2 { background:var(--az-1); }
+.hrow.db .m2 { z-index:1; }
+.legend .dot { position:relative; display:inline-block; top:auto; transform:none; vertical-align:-1px; margin-right:5px; }
+.hrow.db .hl small { color:var(--ink3); font-size:11px; }
