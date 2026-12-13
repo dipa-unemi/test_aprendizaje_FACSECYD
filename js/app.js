@@ -3,12 +3,17 @@
    Diseño: componentes de css/tablero.css (dashboards académicos DIPA) + css/ta.css. */
 (function () {
   "use strict";
-  const D = window.TA_DATA;
+  // Periodos: 2S 2026 (window.TA_DATA) y 1S 2026, primera aplicación con su propia metodología (window.TA_DATA_1S)
+  const D2 = window.TA_DATA, D1 = window.TA_DATA_1S;
+  let D = D2;
+  const ES1 = () => D === D1;
+  const BASE = () => ES1() ? "matriculados" : "habilitados";
+  const NOM_CG = () => ES1() ? "transversales" : "genéricas";
   const NIV = ["Insuficiente", "En desarrollo", "Satisfactorio", "Sobresaliente"];
   const NIV_C = { "Insuficiente": "var(--lv-i)", "En desarrollo": "var(--lv-ed)", "Satisfactorio": "var(--lv-s)", "Sobresaliente": "var(--lv-so)" };
   const NIV_S = { "Insuficiente": "I", "En desarrollo": "ED", "Satisfactorio": "S", "Sobresaliente": "SO" };
   const META = 70;
-  const st = { vista: "general", car: "", test: "TA1" };
+  const st = { vista: "general", car: "", test: "TA1", per: "2S" };
 
   // ------------------------------------------------------------ utilidades
   const $ = (s, r = document) => r.querySelector(s);
@@ -78,7 +83,9 @@
     const fc = $("#fCarrera"), ft = $("#fTest"), fp = $("#fPeriodo");
     fc.innerHTML = '<option value="">Todas las carreras</option>' + D.carreras.map(c => `<option value="${c.clave}">${esc(nomCar(c))}</option>`).join("");
     ft.innerHTML = '<option value="TA1">TA1 (cuarto nivel)</option><option value="TA2">TA2 (séptimo nivel)</option>';
-    fp.innerHTML = `<option>${esc(D.periodo)}</option>`;
+    fp.innerHTML = `<option value="2S">${esc(D2.periodo)}</option>` + (D1 ? `<option value="1S">${esc(D1.periodo)} (1.ª aplicación)</option>` : "");
+    fp.disabled = !D1;
+    fp.addEventListener("change", () => { st.per = fp.value; render(); });
     fc.addEventListener("change", () => { st.car = fc.value; render(); });
     ft.addEventListener("change", () => { st.test = ft.value; render(); });
     $("#nav").innerHTML = VISTAS.map(v => v.sep ? '<li class="nav-sep" aria-hidden="true"></li>' :
@@ -109,12 +116,17 @@
     if (VISTAS.some(v => v.id === h.get("vista"))) st.vista = h.get("vista");
     if (D.carreras.some(c => c.clave === h.get("car"))) st.car = h.get("car");
     if (["TA1", "TA2"].includes(h.get("test"))) st.test = h.get("test");
+    st.per = h.get("per") === "1S" && D1 ? "1S" : "2S";
   }
 
   function render() {
-    const nh = `vista=${st.vista}${st.car ? "&car=" + st.car : ""}&test=${st.test}`;
+    D = st.per === "1S" && D1 ? D1 : D2;
+    const nh = `vista=${st.vista}${st.car ? "&car=" + st.car : ""}&test=${st.test}${st.per === "1S" ? "&per=1S" : ""}`;
     if (location.hash.slice(1) !== nh) history.replaceState(null, "", "#" + nh);
-    $("#fCarrera").value = st.car; $("#fTest").value = st.test;
+    $("#fCarrera").value = st.car; $("#fTest").value = st.test; $("#fPeriodo").value = st.per;
+    $("#fuente").textContent = ES1()
+      ? "Fuente: plataforma Moodle institucional (primer intento de cada estudiante) y estudiantes matriculados en las aulas virtuales del test, periodo académico 1S 2026 (abril-agosto 2026, primera aplicación)."
+      : "Fuente: plataforma Moodle institucional (primer intento de cada estudiante) y Sistema de Gestión Académica (estudiantes habilitados), periodo académico 2S 2026; para la comparación, base de datos de la primera aplicación (1S 2026).";
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === st.vista));
     $("#tip").classList.remove("on");
     const v = { general: vGeneral, carrera: vCarrera, comp: vComp, items: vItems, apl: vApl, hist: vHist, met: vMet }[st.vista];
@@ -130,11 +142,13 @@
     const meta100 = cs.filter(c => T(c).meta.total_cumple === T(c).meta.total_eval).length;
     const sso = cs.filter(c => T(c).promedio >= 70).length;
     let h = vhead("general", `Vista general de la Facultad - ${t}`,
-      `${t === "TA1" ? "Test de Aprendizaje 1: estudiantes de cuarto nivel (resultados de aprendizaje de primero a tercer nivel)" : "Test de Aprendizaje 2: estudiantes de séptimo nivel (resultados de aprendizaje de cuarto a sexto nivel)"}. Periodo ${D.periodo}.`);
+      ES1() ? `${t === "TA1" ? "Test de Aprendizaje 1 (resultados de aprendizaje de primero a tercer nivel)" : "Test de Aprendizaje 2 (resultados de aprendizaje de cuarto a sexto nivel)"}. Periodo ${D.periodo}: abril-agosto 2026, primera aplicación.`
+      : `${t === "TA1" ? "Test de Aprendizaje 1: estudiantes de cuarto nivel (resultados de aprendizaje de primero a tercer nivel)" : "Test de Aprendizaje 2: estudiantes de séptimo nivel (resultados de aprendizaje de cuarto a sexto nivel)"}. Periodo ${D.periodo}.`);
+    if (ES1()) h += `<div class="aviso-prov"><b>Periodo 1S 2026</b><span>Resultados de la primera aplicación con la metodología de sus informes: el % global de cada estudiante es el promedio de todas sus competencias (específicas y transversales) y la cobertura se calcula sobre los estudiantes matriculados en el aula virtual del test. Ver Metodología.</span></div>`;
     h += `<div class="aviso-info"><b>Cómo leer</b><span>Cada carrera evaluó sus propias competencias con su propio banco de ítems: las carreras se comparan solo en sus indicadores globales y en el cumplimiento de sus metas, no competencia por competencia. Pulse una carrera para ver su detalle.</span></div>`;
     h += `<div class="kpis k4">
-      ${kpi("Estudiantes evaluados", E.toLocaleString("es-EC"), `de <b>${H.toLocaleString("es-EC")}</b> habilitados`, "users", "Estudiantes que rindieron el test (primer intento) frente a los estudiantes regulares habilitados en el SGA.")}
-      ${kpi("Cobertura de la Facultad", pct(E / H * 100), `${H - E} habilitados no rindieron`, "chart", "Evaluados ÷ habilitados × 100, sumando las seis carreras.")}
+      ${kpi("Estudiantes evaluados", E.toLocaleString("es-EC"), `de <b>${H.toLocaleString("es-EC")}</b> ${BASE()}`, "users", ES1() ? "Estudiantes que rindieron el test frente a los estudiantes matriculados en el aula virtual del test." : "Estudiantes que rindieron el test (primer intento) frente a los estudiantes regulares habilitados en el SGA.")}
+      ${kpi("Cobertura de la Facultad", pct(E / H * 100), `${H - E} ${BASE()} no rindieron`, "chart", `Evaluados ÷ ${BASE()} × 100, sumando las seis carreras.`)}
       ${kpi("Carreras con meta en todas sus competencias", `${meta100}<small> de 6</small>`, `${sso} de 6 con promedio en S o SO`, "target", "Meta del Plan de Evaluación: al menos 70% de los estudiantes en Satisfactorio o Sobresaliente en cada competencia.")}
       ${kpi("Competencias con alerta académica", `${alertas}<small> de ${compTot}</small>`, "dictamen Meta no alcanzada", "alert", "Competencias (CE y CG) de las seis carreras en las que menos del 70% de los estudiantes alcanza Satisfactorio o Sobresaliente.")}
     </div>`;
@@ -150,7 +164,7 @@
       return `<div class="srow" data-car="${c.clave}"><span class="sl">${esc(nomCar(c))}</span>${stack(p, "", nomCar(c))}<span class="sv">${pct(x.dist.Satisfactorio.pct + x.dist.Sobresaliente.pct)}</span></div>`;
     }).join("");
     h += `<div class="grid2">
-      ${panel("Promedio global de cohorte por carrera", `<div class="hb">${barras}</div>`, "Promedio del % global de los estudiantes (promedio de sus competencias específicas). La línea naranja marca el 70% (inicio de Satisfactorio).", t)}
+      ${panel("Promedio global de cohorte por carrera", `<div class="hb">${barras}</div>`, `Promedio del % global de los estudiantes (promedio de sus competencias ${ES1() ? "específicas y transversales" : "específicas"}). La línea naranja marca el 70% (inicio de Satisfactorio).`, t)}
       ${panel("Distribución de estudiantes por nivel de desempeño", leyendaNiveles() + stacks, "Porcentaje de evaluados en cada nivel según su % global. A la derecha, % en Satisfactorio o Sobresaliente.", t)}
     </div>`;
     // meta y cobertura
@@ -164,8 +178,8 @@
         <span class="ht"><span class="hf" style="width:${x.cobertura}%;background:var(--az-4)"></span></span></div>`;
     }).join("");
     h += `<div class="grid2">
-      ${panel("Competencias que alcanzan la meta", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Específicas</th><th class="n">Genéricas</th><th class="n">Total</th><th class="n">% cumplimiento</th></tr></thead><tbody>${filasMeta}</tbody></table></div>`, "Competencias con 70% o más de estudiantes en Satisfactorio o Sobresaliente.", t)}
-      ${panel("Cobertura por carrera", `<div class="hb">${cob}</div>`, "Evaluados ÷ habilitados × 100.", t)}
+      ${panel("Competencias que alcanzan la meta", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Específicas</th><th class="n">${ES1() ? "Transversales" : "Genéricas"}</th><th class="n">Total</th><th class="n">% cumplimiento</th></tr></thead><tbody>${filasMeta}</tbody></table></div>`, "Competencias con 70% o más de estudiantes en Satisfactorio o Sobresaliente.", t)}
+      ${panel("Cobertura por carrera", `<div class="hb">${cob}</div>`, `Evaluados ÷ ${BASE()} × 100.`, t)}
     </div>`;
     h += lectura(lecturaGeneral(t));
     return h;
@@ -199,14 +213,14 @@
   function vCarrera() {
     if (!st.car) return elegirCarrera(`Resultados por carrera - ${st.test}`);
     const c = carrera(st.car), x = T(c), t = st.test;
-    let h = vhead("carrera", `${esc(nomCar(c))} - ${t}`, `${x.k} ítems | ${x.competencias.filter(k => k.tipo === "CE").length} competencias específicas y ${x.competencias.filter(k => k.tipo === "CG").length} genéricas | periodo ${D.periodo}`);
+    let h = vhead("carrera", `${esc(nomCar(c))} - ${t}`, `${x.k} ítems | ${x.competencias.filter(k => k.tipo === "CE").length} competencias específicas y ${x.competencias.filter(k => k.tipo === "CG").length} ${NOM_CG()} | periodo ${D.periodo}`);
     if (x.evaluados < 30) h += `<div class="aviso-prov"><b>Cohorte pequeña</b><span>Con ${x.evaluados} evaluados, un solo estudiante cambia de forma apreciable los porcentajes: interprete los resultados con cautela.</span></div>`;
     h += `<div class="kpis k5">
-      ${kpi("Evaluados", x.evaluados, `de <b>${x.habilitados}</b> habilitados`, "users")}
+      ${kpi("Evaluados", x.evaluados, `de <b>${x.habilitados}</b> ${BASE()}`, "users")}
       ${kpi("Cobertura", pct(x.cobertura), `${x.habilitados - x.evaluados} no rindieron`, "chart")}
       ${kpi("Promedio global", pct(x.promedio), estadoNivel(x.nivel), "target", "Promedio del % global de los estudiantes; el % global es el promedio de sus competencias específicas.")}
       ${kpi("Competencias en la meta", `${x.meta.total_cumple}<small> de ${x.meta.total_eval}</small>`, x.meta.total_cumple === x.meta.total_eval ? estadoMeta(true) : `${x.meta.total_eval - x.meta.total_cumple} con alerta`, "comp")}
-      ${kpi("Consistencia interna (KR-20)", f2(x.kr20), x.kr20 >= .7 ? '<span class="estado ok">≥ 0,70</span>' : '<span class="estado seg">menor que 0,70</span>', "items", "Kuder-Richardson 20. Valor de referencia: 0,70 o más.")}
+      ${kpi("Consistencia interna (KR-20)", f2(x.kr20), x.kr20 == null ? '<span class="estado seg">no calculable (todos con el puntaje máximo)</span>' : x.kr20 >= .7 ? '<span class="estado ok">≥ 0,70</span>' : '<span class="estado seg">menor que 0,70</span>', "items", "Kuder-Richardson 20. Valor de referencia: 0,70 o más.")}
     </div>`;
     const p = {}; NIV.forEach(nv => p[nv] = x.dist[nv].pct);
     const tablaNiv = `<table class="res"><thead><tr><th>Nivel</th><th class="n">Estudiantes</th><th class="n">%</th></tr></thead><tbody>` +
@@ -239,7 +253,7 @@
         return `<span class="ichip${alerta}" data-tip="${esc(itemTip(i))}"><i style="background:${NIV_C[nv]}"></i>${esc(i.c)}<b>${f1(i.p * 100).replace(",0", "")}%</b></span>`;
       }).join("");
       return `<article class="ficha ${k.cumple ? "ok" : "mal"}">
-        <header><span class="cod">${k.cra}</span><span class="plan">${esc(k.plan)}</span><span class="tipo-chip ${k.tipo === "CE" ? "ce" : "cg"}">${k.tipo === "CE" ? "Específica" : "Genérica"}</span>${estadoMeta(k.cumple)}</header>
+        <header><span class="cod">${k.cra}</span><span class="plan">${esc(k.plan)}</span><span class="tipo-chip ${k.tipo === "CE" ? "ce" : "cg"}">${k.tipo === "CE" ? "Específica" : ES1() ? "Transversal" : "Genérica"}</span>${estadoMeta(k.cumple)}</header>
         <p class="enun">${esc(k.texto || "Sin enunciado registrado")}</p>
         <div class="fnums">
           <div><span class="lbl">Promedio de logro</span><span class="v">${pct(k.promedio)}</span><span class="s">${k.nivel}</span></div>
@@ -291,7 +305,7 @@
       const sol = x.competencias.filter(k => k.tipo === "CG").map(k => `${k.cra}: ítems de ${k.vinculo.length ? k.vinculo.join(", ") : "ninguna CE (ítems propios)"}`).join(" | ");
       return vhead("comp", `Competencias y metas - ${esc(nomCar(c))} - ${t}`, "Indicador de la meta por competencia: % de estudiantes en Satisfactorio o Sobresaliente.") +
         panel("Indicador de la meta por competencia", `<div class="hb">${barras}</div>`, "La línea vertical marca la meta del 70%. En naranja, competencias con alerta académica.", t) +
-        panel("Relación entre competencias genéricas y específicas", `<p style="font-size:12.5px;color:var(--ink2)">${esc(sol)}</p>`, "Cuando una CG comparte todos sus ítems con una sola CE, su resultado repite el de esa CE y no es evidencia independiente.") +
+        panel(`Relación entre competencias ${NOM_CG()} y específicas`, `<p style="font-size:12.5px;color:var(--ink2)">${esc(sol)}</p>`, "Cuando una CG comparte todos sus ítems con una sola CE, su resultado repite el de esa CE y no es evidencia independiente.") +
         panel("Detalle por competencia", tablaComp(x), "", t);
     }
     const fl = [];
@@ -368,8 +382,20 @@
     D.carreras.forEach(c => ["TA1", "TA2"].forEach(t => {
       const x = T(c, t);
       const ses = x.sesiones.filter(s => s.n > 1).map(s => `${s.ini}–${s.fin} (${s.n})`).join(", ");
-      filas.push(`<tr class="${st.car === c.clave ? "hl" : ""}"><td class="ind">${esc(nomCar(c))}</td><td>${t}</td><td>${x.sesiones[0].dia}</td><td>${ses}</td><td class="n">${x.intentos === 1 ? "1" : "Ilimitados"}</td><td class="n">${x.multi_intento}</td><td class="n">${f1(x.promedio_duracion)} / ${f1(x.mediana_duracion)}</td><td class="n">${x.omitidas} (${x.est_con_omitidas} est.)</td></tr>`);
+      filas.push(`<tr class="${st.car === c.clave ? "hl" : ""}"><td class="ind">${esc(nomCar(c))}</td><td>${t}</td><td>${x.sesiones[0].dia}</td><td>${ses}</td><td class="n">${x.intentos == null ? "—" : x.intentos === 1 ? "1" : "Ilimitados"}</td><td class="n">${x.multi_intento == null ? "—" : x.multi_intento}</td><td class="n">${f1(x.promedio_duracion)} / ${f1(x.mediana_duracion)}</td><td class="n">${x.omitidas} (${x.est_con_omitidas} est.)</td></tr>`);
     }));
+    if (ES1()) {
+      const durs = D.carreras.flatMap(c => ["TA1", "TA2"].map(t => T(c, t)));
+      const pr = durs.map(x => x.promedio_duracion), me = durs.map(x => x.mediana_duracion);
+      return vhead("apl", "Condiciones de aplicación - 1S 2026", "Fechas y sesiones reales (primer y último intento registrado en Moodle), duración y preguntas sin responder de la primera aplicación.") +
+        panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Duración promedio / mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
+          "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. La base de datos de la primera aplicación registra solo el primer intento de cada estudiante: no informa los intentos permitidos ni cuántos estudiantes rindieron más de uno (—). La pregunta sin responder se procesa como incorrecta.") +
+        lectura([
+          "Administración de Empresas, Contabilidad y Auditoría y Economía presencial aplicaron cada test en varias sesiones el mismo día (por jornadas), con la misma forma del test; Economía en línea, Turismo en línea y Turismo presencial lo aplicaron en una sola sesión (en algunos casos, 1 a 3 estudiantes rindieron después).",
+          `Los estudiantes emplearon en promedio de ${f1(Math.min(...pr))} a ${f1(Math.max(...pr))} minutos, con medianas de ${f1(Math.min(...me))} a ${f1(Math.max(...me))} minutos.`,
+          "En Turismo presencial, los 60 evaluados del TA1 obtuvieron 100% con una mediana de 15,6 minutos: el test no permitió diferenciar niveles de logro.",
+        ]);
+    }
     return vhead("apl", "Condiciones de aplicación", "Fechas y sesiones reales (primer y último intento registrado en Moodle), intentos, duración y preguntas sin responder.") +
       panel("Aplicación por carrera y test", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th>Test</th><th>Fecha</th><th>Sesiones (estudiantes)</th><th class="n">Intentos</th><th class="n">Más de 1 intento</th><th class="n">Duración promedio / mediana (min)</th><th class="n">Sin responder</th></tr></thead><tbody>${filas.join("")}</tbody></table></div>`,
         "Sesiones: hora de inicio del primer intento y de fin del último, con el número de estudiantes. Todas las carreras configuraron un tiempo máximo de 90 minutos por intento. Se considera el primer intento (excepción: un estudiante de Economía presencial en el TA1, cuyo primer intento quedó sin respuestas; se consideró el segundo); la pregunta sin responder se procesa como incorrecta.") +
@@ -418,7 +444,7 @@
   };
 
   function vHist() {
-    const t = st.test, cs = D.carreras;
+    const t = st.test, cs = D2.carreras;
     const aviso = `<div class="aviso-info"><b>Cómo leer</b><span>Se comparan dos aplicaciones con cohortes distintas y con test que cambiaron en parte. Los indicadores de la 1.ª aplicación se recalcularon desde su base de datos con los mismos criterios de este dashboard (pueden diferir de los informes de ese periodo, que promediaban también las competencias genéricas). Las diferencias describen el resultado de cada cohorte con su test: no son, por sí solas, evidencia de progreso o retroceso formativo.</span></div>`;
     if (!st.car) {
       const H = c => c.hist.tests[t];
@@ -427,7 +453,7 @@
       const ce2 = cs.reduce((a, c) => a + H(c).ce_cumple, 0), ce2t = cs.reduce((a, c) => a + H(c).ce_eval, 0);
       const rep = cs.reduce((a, c) => a + H(c).rep.n, 0), kt = cs.reduce((a, c) => a + H(c).s2.k, 0);
       const techo = x => x.pct_puntaje_max >= 40;
-      let h = vhead("hist", `Comparación con la primera aplicación - ${t}`, `${P1}: abril-agosto 2026. ${P2}: periodo ${D.periodo}.`) + aviso;
+      let h = vhead("hist", `Comparación con la primera aplicación - ${t}`, `${P1}: abril-agosto 2026. ${P2}: periodo ${D2.periodo}.`) + aviso;
       h += `<div class="kpis k4">
         ${kpi("Carreras que suben su promedio", `${suben}<small> de 6</small>`, "promedio global de cohorte", "chart")}
         ${kpi("Competencias específicas en la meta", `${ce2}<small> de ${ce2t}</small>`, `1.ª aplicación: <b>${ce1} de ${ce1t}</b>`, "target", "Competencias específicas con 70% o más de estudiantes en Satisfactorio o Sobresaliente, sumando las seis carreras.")}
@@ -463,8 +489,8 @@
       ]);
       return h;
     }
-    const c = carrera(st.car), X = c.hist, x = X.tests[t], a = x.s1, b = x.s2, r = x.rep;
-    let h = vhead("hist", `${esc(nomCar(c))} - Comparación con la primera aplicación`, `${P1}: informe No. ${X.informe}. ${P2}: periodo ${D.periodo}.`) + aviso;
+    const c = D2.carreras.find(z => z.clave === st.car), X = c.hist, x = X.tests[t], a = x.s1, b = x.s2, r = x.rep;
+    let h = vhead("hist", `${esc(nomCar(c))} - Comparación con la primera aplicación`, `${P1}: informe No. ${X.informe}. ${P2}: periodo ${D2.periodo}.`) + aviso;
     h += `<div class="kpis k4">
       ${kpi("Promedio global", pct(b.promedio), `1.ª: <b>${pct(a.promedio)}</b> ${trend(b.promedio - a.promedio, true, " pp")}`, "target")}
       ${kpi("En Satisfactorio o Sobresaliente", pct(b.s_so), `1.ª: <b>${pct(a.s_so)}</b> ${trend(b.s_so - a.s_so, true, " pp")}`, "users")}
@@ -528,6 +554,7 @@
 
   // ------------------------------------------------------------ metodología
   function vMet() {
+    if (ES1()) return vMet1();
     const esc4 = [["Insuficiente (I)", "0% – 49%", "e-i", "var(--lv-i)"], ["En desarrollo (ED)", "50% – 69%", "e-ed", "var(--lv-ed)"], ["Satisfactorio (S)", "70% – 89%", "e-s", "var(--lv-s)"], ["Sobresaliente (SO)", "90% – 100%", "e-so", "var(--lv-so)"]];
     return vhead("met", "Metodología", "Cómo se calculan los indicadores de este dashboard.") +
       panel("Escala de niveles de desempeño", `<div class="escala">${esc4.map(e => `<div class="${e[2]}" style="background:${e[3]}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("")}</div>`) +
@@ -548,6 +575,25 @@
         <li>Comparación con la primera aplicación (abril-agosto 2026, 1S 2026): sus indicadores se recalcularon desde su base de datos con estos mismos criterios. Un ítem es repetido si su enunciado coincide con el de un ítem de la primera aplicación.</li>
         <li>Este dashboard contiene solo datos agregados por carrera, competencia e ítem; no contiene información de personas.</li></ul>`) +
       `<p class="nota-pie">Datos procesados por la Dirección de Innovación de Procesos Académicos. Actualizado: ${esc(D.generado)}.</p>`;
+  }
+
+  function vMet1() {
+    return vhead("met", "Metodología - 1S 2026", "Cómo se calculan los indicadores de la primera aplicación (abril-agosto 2026).") +
+      `<div class="aviso-info"><b>Metodología propia</b><span>Los resultados del 1S 2026 se presentan como en los informes de ese periodo, por lo que algunos indicadores no son directamente comparables con los del 2S 2026. Para comparar los dos periodos con un mismo criterio, use la vista 5 (Comparación con el 1S 2026), que recalcula la primera aplicación con la metodología del 2S.</span></div>` +
+      panel("Indicadores", `<div class="tbl-wrap"><table class="res"><tbody>
+        <tr><td class="ind">% de logro por competencia</td><td>Aciertos ÷ ítems de la competencia × 100 (por estudiante).</td></tr>
+        <tr><td class="ind">% global del estudiante</td><td>Promedio de <b>todas</b> sus competencias evaluadas, específicas (CE) y transversales (CT). En el 2S 2026 se promedian solo las específicas.</td></tr>
+        <tr><td class="ind">Promedio global de cohorte</td><td>Promedio del % global de los estudiantes evaluados.</td></tr>
+        <tr><td class="ind">Meta de la competencia</td><td>Al menos el 70% de los estudiantes en Satisfactorio o Sobresaliente (Plan de Evaluación de Competencias de cada carrera).</td></tr>
+        <tr><td class="ind">Cobertura</td><td>Evaluados ÷ matriculados × 100. Matriculados: estudiantes matriculados en el aula virtual del test (en el 2S 2026, estudiantes regulares habilitados según el SGA).</td></tr>
+        <tr><td class="ind">Calidad de los ítems</td><td>Dificultad p, discriminación r punto-biserial corregida y consistencia interna KR-20, con los criterios del 2S 2026. Los informes del 1S no los incluían: se calcularon para este dashboard desde la base de datos de la primera aplicación.</td></tr>
+      </tbody></table></div>`) +
+      panel("Criterios de procesamiento", `<ul style="font-size:13px;color:var(--ink2);padding-left:18px;line-height:1.6">
+        <li>Se considera el primer intento de cada estudiante; la pregunta sin respuesta se procesa como incorrecta; cada ítem vale un punto.</li>
+        <li>Las competencias transversales (CT) del 1S se rotulan con el código C/RA que les corresponde en el 2S (CT1 = C/RA siguiente a la última CE); el código del 1S se muestra junto a cada competencia.</li>
+        <li>Cada carrera evaluó sus propias competencias con su propio banco de ítems: los resultados por competencia no se comparan entre carreras.</li>
+        <li>Este dashboard contiene solo datos agregados por carrera, competencia e ítem; no contiene información de personas.</li></ul>`) +
+      `<p class="nota-pie">Fuente: informes del Test de Aprendizaje del periodo abril-agosto 2026 y su base de datos. Actualizado: ${esc(D.generado)}.</p>`;
   }
 
   initFiltros();

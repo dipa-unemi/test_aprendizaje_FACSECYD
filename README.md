@@ -1,7 +1,8 @@
 # Dashboard de Resultados del Test de Aprendizaje - FACSECYD - UNEMI
 
 Tablero de resultados de los Test de Aprendizaje 1 y 2 de la Facultad de Ciencias
-Sociales, Educación Comercial y Derecho, periodo académico 2S 2026: seis carreras
+Sociales, Educación Comercial y Derecho, periodos académicos 2S 2026 y 1S 2026 (primera
+aplicación): seis carreras
 en proceso de acreditación ACBSP, en modalidad presencial y en línea.
 
 **Ver el dashboard:** https://dipa-unemi.github.io/test_aprendizaje_FACSECYD/
@@ -25,15 +26,22 @@ resultados del test elegido.
 
 - **Filtros superiores:** carrera, test y periodo. Sin elegir carrera se ve toda la
   facultad. El test cambia entre el TA1 (estudiantes de cuarto nivel) y el TA2
-  (estudiantes de séptimo nivel). El periodo es 2S 2026.
+  (estudiantes de séptimo nivel). El periodo cambia entre el 2S 2026 y el 1S 2026
+  (primera aplicación): al elegir el 1S 2026, todas las vistas muestran sus resultados.
 - **Filtro cruzado:** al pulsar una carrera en un gráfico o en una tabla, todo el
   tablero pasa a esa carrera.
 - Al pasar el cursor sobre una barra, un punto o una competencia se ve su valor y su
   enunciado. El ícono **i** de cada indicador explica qué mide y de dónde sale.
-- La dirección del navegador guarda la vista, la carrera y el test, de modo que un
+- La dirección del navegador guarda la vista, la carrera, el test y el periodo, de modo que un
   enlace abre el tablero en ese mismo punto.
 
-En la comparación con el 1S 2026, los indicadores de la primera aplicación se
+El periodo 1S 2026 se presenta con la metodología de sus informes: el % global de
+cada estudiante promedia todas sus competencias (específicas y transversales) y la
+cobertura se calcula sobre los matriculados en el aula virtual del test. La calidad de
+los ítems (KR-20, discriminación, distractores) y las sesiones se calcularon para el
+tablero desde la base de datos de esa aplicación.
+
+En la comparación con el 1S 2026 (vista 5), en cambio, los indicadores de la primera aplicación se
 recalcularon desde su base de datos con los mismos criterios del tablero. Las
 cohortes y parte de los ítems cambiaron, por lo que las diferencias describen el
 resultado de cada cohorte con su test y no son, por sí solas, progreso formativo.
@@ -44,5 +52,6 @@ metas, no competencia por competencia.
 
 Los datos son agregados por carrera, competencia e ítem: el tablero no contiene
 información de personas (nombres, cédulas ni respuestas individuales). La
-agregación se aplica al generar el archivo `data/ta-data.js`, no solo en la
+agregación se aplica al generar los archivos `data/ta-data.js` (2S 2026) y
+`data/ta-data-1s.js` (1S 2026), no solo en la
 pantalla.
