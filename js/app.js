@@ -427,7 +427,7 @@
       "C/RA1 es la única competencia específica que no alcanzó la meta en ninguna de las cuatro mediciones (TA1 y TA2 de las dos aplicaciones).",
       "Siete de los 11 ítems repetidos se mapearon a otra competencia específica: conviene confirmar el mapeo."],
     TURP: ["En el TA1 de la 1.ª aplicación los 60 evaluados obtuvieron 100%: ese test no diferenciaba niveles de logro. El TA1 actual, con ítems nuevos, sí lo hace (KR-20 de 0,88); su promedio de 91,2% no indica un retroceso.",
-      "En el TA2, que repite 19 de sus 24 ítems, el promedio subió de 81,8% a 89,8% y las competencias específicas en la meta pasaron de una a tres; C/RA4 queda por debajo de la meta en las dos aplicaciones.",
+      "En el TA2, que repite 21 de sus 24 ítems, el promedio subió de 81,8% a 89,8% y las competencias específicas en la meta pasaron de una a tres; C/RA4 queda por debajo de la meta en las dos aplicaciones.",
       "Con 17 y 9 evaluados en esta aplicación, un solo estudiante cambia de forma apreciable los porcentajes."],
     TURL: ["Los resultados son prácticamente iguales: en el TA1, 96,0% en las dos aplicaciones; en el TA2, de 97,1% a 99,6%.",
       "El efecto techo se acentuó en el TA2: 82,6% de estudiantes con el puntaje máximo (65,3% antes) y KR-20 de 0,31 (0,85 antes); ese test ya no diferencia niveles de logro.",
@@ -435,8 +435,8 @@
     ECOL: ["En el TA1 el promedio subió de 85,5% a 93,8% y pasó de Satisfactorio a Sobresaliente; en el TA2, de 94,6% a 96,7%.",
       "La mejora del TA1 coincide con más efecto techo (49,4% de estudiantes con el puntaje máximo, frente a 16,9%) y con la reutilización de 12 de sus 24 ítems, cuyos aciertos subieron de 84,7% a 94,9%.",
       "En la 1.ª aplicación cada test tenía 20 ítems y evaluaba dos competencias específicas; en esta, 24 ítems y las cuatro."],
-    ECOP: ["Los dos test repiten sus 30 ítems de la 1.ª aplicación. El promedio subió de 64,2% a 89,9% en el TA1 y de 65,8% a 87,0% en el TA2: de En desarrollo a Satisfactorio.",
-      "Al mismo tiempo, la mediana de duración bajó a la mitad (de 49,7 a 25,5 minutos en el TA1 y a 25,4 en el TA2) y los ítems con más del 90% de aciertos pasaron de 2 a 15 (TA1) y de 1 a 14 (TA2). Esta combinación es compatible con que los ítems fueran conocidos de antemano, aunque los datos no permiten confirmarlo.",
+    ECOP: ["Los dos test repiten sus 30 ítems de la 1.ª aplicación. El promedio subió de 64,2% a 89,9% en el TA1 y de 66,5% a 87,0% en el TA2: de En desarrollo a Satisfactorio.",
+      "Al mismo tiempo, la mediana de duración bajó a la mitad (de 49,7 a 25,5 minutos en el TA1 y a 25,4 en el TA2) y los ítems con más del 90% de aciertos pasaron de 2 a 15 (TA1) y de 1 a 14 (TA2). Una mejora de esta magnitud, con los mismos ítems y en cohortes distintas, es poco habitual, y con los datos disponibles no es posible determinar su causa: puede reflejar una mejor preparación de los estudiantes, pero también que los ítems se hayan conocido antes de esta aplicación.",
       "C/RA2 del TA1 pasó de 12,5% a 86,5% de estudiantes en Satisfactorio o Sobresaliente con los mismos ítems."],
     CONTA: ["Los test repiten 17 de 18 ítems (TA1) y los 24 ítems (TA2) de la 1.ª aplicación, y los resultados casi no cambiaron: de 60,9% a 62,3% en el TA1 y de 72,7% a 75,2% en el TA2.",
       "En el TA1 ninguna competencia específica alcanza la meta en las dos aplicaciones; en el TA2, C/RA3 pasó a alcanzarla (de 46,5% a 75,7%).",
@@ -481,7 +481,7 @@
       h += panel("Indicadores de las dos aplicaciones por carrera", `<div class="tbl-wrap"><table class="res"><thead><tr><th>Carrera</th><th class="n">Evaluados</th><th class="n">Promedio global</th><th class="n">CE en la meta</th><th class="n">Puntaje máximo</th><th class="n">KR-20</th><th class="n">Duración (min)</th><th class="n">Repetidos</th><th class="n">Aciertos repetidos</th><th class="n">Aciertos nuevos</th></tr></thead><tbody>${fl}</tbody></table></div>`,
         "Cada celda: 1.ª aplicación → 2.ª aplicación. Duración: mediana del tiempo empleado. Repetidos: ítems de este test con el mismo enunciado que uno de la 1.ª aplicación. Aciertos: porcentaje promedio de aciertos de los ítems repetidos en cada aplicación y de los ítems nuevos en esta. NC: no calculable.", t);
       h += lectura([
-        "<b>Economía presencial</b> repitió los 30 ítems de sus dos test y su promedio subió más de 20 puntos porcentuales (de En desarrollo a Satisfactorio), mientras la duración mediana bajó a la mitad. <b>Contabilidad</b> también repitió casi todos sus ítems, pero sus resultados casi no cambiaron: la reutilización de ítems no explica por sí sola un alza, aunque en Economía presencial el patrón es compatible con que los ítems fueran conocidos de antemano.",
+        "<b>Economía presencial</b> repitió los 30 ítems de sus dos test y su promedio subió más de 20 puntos porcentuales (de En desarrollo a Satisfactorio), mientras la duración mediana bajó a la mitad. <b>Contabilidad</b> también repitió casi todos sus ítems, pero sus resultados casi no cambiaron: la reutilización de ítems no explica por sí sola un alza. En Economía presencial, con los datos disponibles no es posible determinar la causa de la mejora: puede reflejar una mejor preparación de los estudiantes, pero también que los ítems se hayan conocido antes de esta aplicación.",
         "<b>Turismo presencial</b>: en el TA1 de la 1.ª aplicación los 60 evaluados obtuvieron 100%; el TA1 actual, con ítems nuevos, es la primera medición de la carrera que diferencia niveles de logro en ese tramo.",
         "<b>Administración de Empresas</b> tiene la mejora más amplia del TA1 con un test mayormente nuevo (de 70,7% a 84,0%; de ninguna a tres competencias específicas en la meta), aunque sus 8 ítems repetidos subieron más que los nuevos.",
         "<b>Turismo en línea</b> y <b>Economía en línea</b> ya estaban en el nivel Sobresaliente y el efecto techo se mantuvo o aumentó; en el TA2 de Turismo en línea la consistencia interna cayó de 0,85 a 0,31.",
@@ -572,7 +572,7 @@
         <li>No se anularon ítems. Se corrigió una clave: ECOP0218 de Economía presencial (TA2), de B (errónea en Moodle) a D.</li><li>Las competencias con menos de seis ítems tienen dictamen referencial: orienta, pero no permite una conclusión firme.</li>
         <li>Cada carrera evaluó sus propias competencias con su propio banco de ítems: los resultados por competencia no se comparan entre carreras.</li>
         <li>El TA1 y el TA2 se aplicaron a cohortes distintas: cada test se interpreta de manera independiente.</li>
-        <li>Comparación con la primera aplicación (abril-agosto 2026, 1S 2026): sus indicadores se recalcularon desde su base de datos con estos mismos criterios. Un ítem es repetido si su enunciado coincide con el de un ítem de la primera aplicación.</li>
+        <li>Comparación con la primera aplicación (abril-agosto 2026, 1S 2026): sus indicadores se recalcularon desde su base de datos con estos mismos criterios, incluida la clave corregida de ECOP0218 en Economía presencial. Un ítem es repetido si su enunciado coincide con el de un ítem de la primera aplicación.</li>
         <li>Este dashboard contiene solo datos agregados por carrera, competencia e ítem; no contiene información de personas.</li></ul>`) +
       `<p class="nota-pie">Datos procesados por la Dirección de Innovación de Procesos Académicos. Actualizado: ${esc(D.generado)}.</p>`;
   }
