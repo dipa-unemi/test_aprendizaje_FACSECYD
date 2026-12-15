@@ -125,8 +125,8 @@
     if (location.hash.slice(1) !== nh) history.replaceState(null, "", "#" + nh);
     $("#fCarrera").value = st.car; $("#fTest").value = st.test; $("#fPeriodo").value = st.per;
     $("#fuente").textContent = ES1()
-      ? "Fuente: plataforma Moodle institucional (primer intento de cada estudiante) y estudiantes matriculados en las aulas virtuales del test, periodo académico 1S 2026 (abril-agosto 2026, primera aplicación)."
-      : "Fuente: plataforma Moodle institucional (primer intento de cada estudiante) y Sistema de Gestión Académica (estudiantes habilitados), periodo académico 2S 2026; para la comparación, base de datos de la primera aplicación (1S 2026).";
+      ? "Fuente: Moodle UNEMI, periodo 1S 2026 (primera aplicación)."
+      : "Fuente: Moodle y SGA UNEMI, periodo 2S 2026.";
     document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === st.vista));
     $("#tip").classList.remove("on");
     const v = { general: vGeneral, carrera: vCarrera, comp: vComp, items: vItems, apl: vApl, hist: vHist, met: vMet }[st.vista];
